@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05060c"><title>ORBIT.DEV — 이지민의 개발 포트폴리오</title><meta name="description" content="이지민 · AI 서비스 개발 · AX. 캡스톤 4인 팀 227/313 커밋, Playwright 75건·JUnit 44건 검증. FashionFit, CoupleReels, Campus Flow, ORBIT STUDIO."><meta property="og:title" content="ORBIT.DEV — 이지민의 개발 포트폴리오"><meta property="og:description" content="AI 서비스 개발 · AX · Android · FastAPI. 검증 결과와 한계까지 기록한 프로젝트 4건."><meta property="og:type" content="website"><meta property="og:url" content="https://jimnnieo-svg.github.io/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='7' fill='none' stroke='%23ffb39e' stroke-width='2'/%3E%3Cellipse cx='18' cy='18' rx='16' ry='6' fill='none' stroke='%2386e8e2' stroke-width='1.4' transform='rotate(-40 18 18)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ORBIT ATLAS — editorial orbital portfolio
@@ -11,8 +13,8 @@
   --paper:#f4efe7; --dim:#b7b2ad; --faint:#8b8994;
   --rose:#ffb39e; --rose-deep:#f08a74; --cyan:#86e8e2; --cobalt:#8098ff; --gold:#edc191;
   --line:rgba(241,235,226,.14); --line-soft:rgba(241,235,226,.075);
-  --sans:'Archivo','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
-  --serif:'Instrument Serif','Noto Serif CJK KR','Nanum Myeongjo',Georgia,serif;
+  --sans:'Pretendard Variable',Pretendard,'Archivo','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --serif:var(--sans);
   --mono:'IBM Plex Mono','SFMono-Regular',Consolas,'Noto Sans Mono CJK KR',monospace;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:dark;
@@ -89,7 +91,7 @@ body.has-pointer .cursor-light{opacity:1}
 .hero:before{content:"";position:absolute;left:-6%;top:6%;width:66%;height:86%;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse 62% 58% at 42% 48%,rgba(4,5,10,.66),rgba(4,5,10,.3) 52%,transparent 74%)}
 .hero>.shell{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(26px,4.2vw,62px);align-items:start}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,4.2vw,62px);align-items:center}
 .hero-copy>*{opacity:0;transform:translateY(16px);animation:heroUp 1.05s var(--ease) forwards}
 .hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.14s}.hero-copy>*:nth-child(3){animation-delay:.22s}.hero-copy>*:nth-child(4){animation-delay:.3s}.hero-copy>*:nth-child(5){animation-delay:.38s}.hero-copy>*:nth-child(6){animation-delay:.46s}.hero-copy>*:nth-child(7){animation-delay:.54s}
 .hero-visual{opacity:0;animation:heroUp 1.2s var(--ease) .35s forwards}
@@ -98,17 +100,17 @@ body.has-pointer .cursor-light{opacity:1}
 .hero-kicker{display:flex; opacity:1;align-items:center;gap:12px;font:10px var(--mono);letter-spacing:.26em;color:var(--cyan);text-transform:uppercase}
 .hero-kicker .tick{width:34px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
 .hero-kicker .dim{color:var(--faint)}
-.hero-id{margin-top:clamp(20px,3vw,34px);font-family:var(--serif);font-size:clamp(15px,1.5vw,19px);letter-spacing:.02em;color:#d9d2c8;display:flex;align-items:center;gap:10px}
+.hero-id{margin-top:clamp(20px,3vw,34px);font-family:var(--sans);font-weight:500;font-size:clamp(14px,1.4vw,17px);letter-spacing:-.015em;color:#d9d2c8;display:flex;align-items:center;gap:10px}
 .hero-id:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose);box-shadow:0 0 12px var(--rose)}
 .hero-title{margin:14px 0 0;font-weight:800;font-size:clamp(40px,5.9vw,83px);line-height:1.06;letter-spacing:-.055em;color:var(--paper);text-shadow:0 2px 30px rgba(3,4,10,.45)}
 .hero-title span{display:block;white-space:nowrap}
-.hero-title .t-serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin-top:4px;color:#ffdccb}
+.hero-title .t-serif{font-family:var(--sans);font-weight:800;letter-spacing:-.055em;line-height:1.06;margin-top:2px;color:#ffdccb}
 .hero-title .t-serif i{font-style:normal;color:var(--rose);-webkit-text-fill-color:var(--rose)}
 .hero-lead{max-width:47ch;margin-top:clamp(18px,2.4vw,28px);color:#c8c2bc;font-size:clamp(14.5px,1.2vw,16.5px);line-height:1.85;word-break:keep-all}
 .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(22px,2.8vw,32px);max-width:600px}
 .stat{padding:15px 16px 0 0;min-width:0;position:relative}
 .stat+.stat{padding-left:18px;border-left:1px solid var(--line-soft)}
-.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.7vw,34px);line-height:1;letter-spacing:-.02em;color:#fbf5ec;white-space:nowrap;text-shadow:0 1px 18px rgba(3,4,10,.6)}
+.stat b{display:block;font-family:var(--sans);font-weight:600;font-size:clamp(23px,2.5vw,32px);line-height:1;letter-spacing:-.04em;color:#fbf5ec;white-space:nowrap;text-shadow:0 1px 18px rgba(3,4,10,.6)}
 .stat b em{font-style:normal;color:var(--faint);margin:0 2px;font-size:.72em}
 .stat span{display:block;margin-top:9px;font:9px/1.6 var(--mono);letter-spacing:.1em;color:#98949f;text-transform:uppercase}
 .hero-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:clamp(18px,2.2vw,26px);font:10.5px/1 var(--mono);letter-spacing:.16em;color:#9d9aa0;text-transform:uppercase}
@@ -125,35 +127,18 @@ body.has-pointer .cursor-light{opacity:1}
 
 /* hero visual */
 .hero-visual{position:relative;min-width:0}
-.stage{position:relative;width:100%;aspect-ratio:1/.82;max-height:428px}
+.stage{position:relative;width:100%;aspect-ratio:1/.9;max-height:500px;margin-inline:auto}
 #orbit{position:absolute;inset:0;width:100%;height:100%}
-.hud{position:absolute;font:8.5px/1 var(--mono);letter-spacing:.22em;color:rgba(241,235,226,.42);text-transform:uppercase;white-space:nowrap}
-.hud i{font-style:normal;color:var(--rose)}
-.hud-tl{left:2%;top:6%}.hud-tr{right:2%;top:6%;text-align:right}
-.hud-bl{left:2%;bottom:14%}.hud-br{right:2%;bottom:14%;text-align:right}
-.stage:before,.stage:after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,179,158,.35);pointer-events:none}
+.stage:before,.stage:after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,179,158,.28);pointer-events:none}
 .stage:before{left:0;top:0;border-right:0;border-bottom:0}
 .stage:after{right:0;bottom:0;border-left:0;border-top:0}
-.terminal{position:relative;z-index:2;margin:-52px 0 0 -34px;width:calc(100% + 34px);border:1px solid rgba(241,235,226,.16);
-  background:linear-gradient(165deg,rgba(11,13,23,.94),rgba(7,9,16,.9));box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(120,140,255,.06);
-  transform:rotate(-1.1deg);transition:transform .6s var(--ease)}
-.terminal:hover{transform:rotate(0)}
-.term-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line-soft);font:8.5px var(--mono);letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
-.term-head b{font-weight:300;color:var(--cyan);display:flex;align-items:center;gap:6px}
-.term-head b:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 2s infinite}
-#terminal{font:10.8px/1.72 var(--mono);letter-spacing:0;min-height:120px;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#cfcbc9}
-#terminal .prompt{color:var(--rose)}
-#terminal .output{color:#9aa2b6}
-#terminal .cursor{display:inline-block;width:7px;height:13px;vertical-align:-2px;background:var(--cyan);animation:blink 1.05s steps(2,start) infinite}
-@keyframes blink{50%{opacity:.1}}
-.term-foot{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-top:1px solid var(--line-soft);font:8px var(--mono);letter-spacing:.16em;color:#6b6c7c;text-transform:uppercase}
 .hero-foot{display:flex;align-items:center;gap:18px;margin-top:clamp(18px,2.6vw,34px);font-size:9px;color:var(--faint)}
 .hero-foot .h-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent 70%)}
 
 /* ---------- section frame ---------- */
 .sec{position:relative;padding:clamp(64px,7.4vw,108px) 0;border-top:1px solid var(--line-soft)}
 .sec-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,320px);gap:clamp(18px,3.4vw,46px);align-items:end;padding-bottom:clamp(30px,4vw,52px)}
-.sec-num{font-family:var(--serif);font-weight:400;font-size:clamp(58px,8.2vw,120px);line-height:.74;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.22);transform:translateY(2px);user-select:none}
+.sec-num{font-family:var(--sans);font-weight:700;font-size:clamp(58px,8.2vw,120px);line-height:.74;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.2);transform:translateY(2px);user-select:none}
 .sec-title .kicker{font:9.5px var(--mono);letter-spacing:.28em;color:var(--rose);text-transform:uppercase;margin-bottom:10px}
 .sec-title h2{font-size:clamp(26px,3.4vw,44px);font-weight:650;letter-spacing:-.045em;line-height:1.1}
 .sec-note{color:#b8b3ae;font-size:13.5px;line-height:1.75;word-break:keep-all;padding-bottom:4px;max-width:34ch;justify-self:end;text-align:right}
@@ -210,15 +195,16 @@ body.has-pointer .cursor-light{opacity:1}
 .card-tag{font:9px var(--mono);letter-spacing:.2em;color:var(--rose);text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .card-tag:before{content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
 .card-mark{font:8.5px var(--mono);letter-spacing:.18em;color:#5c5d6c;text-transform:uppercase}
-.card-num{position:absolute;right:clamp(12px,1.8vw,24px);bottom:clamp(0px,1vw,10px);font-family:var(--serif);font-size:clamp(50px,5.4vw,80px);line-height:.7;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.12);pointer-events:none;z-index:1;transition:-webkit-text-stroke-color .4s}
+.card-num{position:absolute;right:clamp(12px,1.8vw,24px);bottom:clamp(0px,1vw,10px);font-family:var(--sans);font-weight:700;font-size:clamp(50px,5.4vw,80px);line-height:.7;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.12);pointer-events:none;z-index:1;transition:-webkit-text-stroke-color .4s}
 .plate:hover .card-num{-webkit-text-stroke-color:rgba(255,179,158,.3)}
 .card h3{position:relative;z-index:2;font-size:clamp(22px,2.5vw,32px);font-weight:650;letter-spacing:-.045em;line-height:1.1;margin-top:18px}
 .card h3 small{display:block;font:9px var(--mono);letter-spacing:.18em;color:var(--faint);margin-top:9px;font-weight:300;text-transform:uppercase}
 .card p{position:relative;z-index:2;color:#c1bbb5;font-size:13px;line-height:1.8;word-break:keep-all;margin-top:12px;max-width:44ch}
-.card .chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:16px;font:9px var(--mono);letter-spacing:.14em;color:#8f8c95;text-transform:uppercase}
+.card .chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font:9px var(--mono);letter-spacing:.12em;color:#96929b;text-transform:uppercase}
 .card .chips li{padding:0;border:0}
-.card .chips li:before{content:"[ ";color:#5d5e6c}
-.card .chips li:after{content:" ]";color:#5d5e6c}
+.card-repo{position:relative;z-index:3;font:9px var(--mono);letter-spacing:.12em;color:#d7c6bb;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;padding-bottom:3px;border-bottom:1px solid rgba(255,179,158,.32);transition:color .3s,border-color .3s}
+.card-repo span{color:var(--rose);font-size:11px}
+.card-repo:hover{color:#fff;border-color:var(--rose)}
 .card-link{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px;font:10px var(--mono);letter-spacing:.16em;color:#d7c6bb;text-transform:uppercase;align-self:flex-start;transition:color .3s,gap .4s var(--ease)}
 .card-link span{color:var(--rose);font-size:13px}
 .card-link:after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--rose);transition:width .45s var(--ease)}
@@ -254,8 +240,8 @@ body.has-pointer .cursor-light{opacity:1}
 .timeline span{display:block;margin-top:5px;color:#aaa5a1;font-size:12.5px;line-height:1.75;word-break:keep-all}
 .quote-panel{margin-top:clamp(0px,2.2vw,28px);padding:clamp(26px,3.2vw,44px);display:flex;flex-direction:column;gap:18px;overflow:hidden;
   background:radial-gradient(ellipse 120% 90% at 100% 0%,rgba(255,150,120,.16),transparent 62%),radial-gradient(ellipse 90% 70% at 0% 100%,rgba(90,120,255,.14),transparent 60%),linear-gradient(160deg,rgba(16,16,28,.8),rgba(6,7,14,.9))}
-.quote-panel .q-mark{font-family:var(--serif);font-size:78px;line-height:.55;color:var(--rose);opacity:.8}
-.quote-panel blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(25px,3vw,38px);line-height:1.42;letter-spacing:-.02em;color:#fbf4ea;word-break:keep-all}
+.quote-panel .q-mark{font-family:var(--sans);font-weight:700;font-size:64px;line-height:.55;color:var(--rose);opacity:.85}
+.quote-panel blockquote{font-family:var(--sans);font-weight:600;font-size:clamp(23px,2.55vw,32px);line-height:1.45;letter-spacing:-.04em;color:#fbf4ea;word-break:keep-all}
 .quote-panel blockquote em{font-style:normal;color:var(--rose)}
 .quote-panel .q-sub{font-size:12px;color:#b6b0ac;line-height:1.8;max-width:30ch;word-break:keep-all}
 .quote-panel .q-orbit{position:absolute;right:-58px;bottom:-72px;width:250px;height:250px;border:1px solid rgba(255,179,158,.14);border-radius:50%;pointer-events:none}
@@ -263,8 +249,8 @@ body.has-pointer .cursor-light{opacity:1}
 
 /* ---------- contact ---------- */
 .contact-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(22px,3.4vw,54px);align-items:end;padding-top:6px}
-.contact-title{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6vw,86px);line-height:1.02;letter-spacing:-.03em;color:#fbf5ec}
-.contact-title em{font-style:italic;color:var(--rose)}
+.contact-title{font-family:var(--sans);font-weight:800;font-size:clamp(36px,5.4vw,78px);line-height:1.04;letter-spacing:-.055em;color:#fbf5ec}
+.contact-title em{font-style:normal;color:var(--rose)}
 .contact-note{color:#c1bbb4;font-size:13.5px;line-height:1.85;margin-top:18px;max-width:44ch;word-break:keep-all}
 .contact-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .contact-link{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);padding:15px 18px;font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#d5cfc7;transition:border-color .35s,background .35s,padding .4s var(--ease)}
@@ -382,11 +368,7 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
   .hero-cta{gap:18px;margin-top:22px}
   .btn{padding:12px 16px;gap:18px;font-size:12px}
   .hero-foot{font-size:8px;margin-top:22px}
-  .stage{aspect-ratio:1/1.02;max-height:none}
-  .terminal{margin:-24px 0 0 -6px;width:calc(100% + 6px);transform:none}
-  #terminal{font-size:10.5px;line-height:1.9;min-height:168px;padding:14px 12px}
-  .term-head,.term-foot{font-size:7.5px;letter-spacing:.12em}
-  .hud{font-size:7.5px;letter-spacing:.14em;color:rgba(241,235,226,.34)}
+  .stage{aspect-ratio:1/1;max-height:none}
   .sec{padding:54px 0}
   .sec-head{grid-template-columns:1fr;gap:10px;padding-bottom:28px}
   .sec-num{font-size:56px;line-height:.8}
@@ -486,16 +468,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
       <div class="hero-visual">
         <div class="stage" id="stage">
           <canvas id="orbit" aria-hidden="true"></canvas>
-          <p class="hud hud-tl">ORBIT.SYS <i>/</i> LIVE</p>
-          <p class="hud hud-tr">RING 03 <i>·</i> 41.2°</p>
-          <p class="hud hud-bl">AZ 142.7</p>
-          <p class="hud hud-br">Δ 0.004 <i>·</i> LOCK</p>
-        </div>
-        <div class="terminal">
-          <div class="term-head"><span>INTERACTIVE PROFILE</span><b>LIVE</b></div>
-          <pre id="terminal" aria-hidden="true"></pre>
-          <p class="sr-only">이지민, 컴퓨터소프트웨어학과. AI 서비스와 앱 개발에 관심이 있습니다. 주요 프로젝트는 ORBIT STUDIO, FashionFit, CoupleReels, Campus Flow입니다.</p>
-          <div class="term-foot"><span>jimin@orbit-dev ~ portfolio</span><span>WEB PORTFOLIO</span></div>
         </div>
       </div>
     </div>
@@ -552,12 +524,12 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
       <div class="bento">
 
         <article class="card plate p1 reveal clip" data-project-card="orbit">
-          <div class="card-top"><span class="card-tag">01 / AUTOMATION</span></div>
+          <div class="card-top"><span class="card-tag">01 / AUTOMATION</span><a class="card-repo" href="https://github.com/jimnnieo-svg/orbit-studio" target="_blank" rel="noopener noreferrer" aria-label="ORBIT STUDIO 공개 저장소 열기">Public repo <span aria-hidden="true">↗</span></a></div>
           <div class="card-body">
             <div>
               <h3>ORBIT STUDIO<small>소품 판매 운영 · 1인</small></h3>
               <p>1인으로 소품을 팔면서 엑셀로 원가·수수료를 계산하다 숫자가 틀어진 게 시작. 등록·재고·정산을 한 화면에 묶은 로컬 프로그램.</p>
-              <ul class="chips"><li>Automation</li><li>Python</li><li>Private</li></ul>
+              <ul class="chips"><li>Automation</li><li>Python</li><li>Public</li></ul>
             </div>
             <div class="card-art">
               <svg viewBox="0 0 360 320" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -584,7 +556,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
                 <g stroke="#ffb39e" stroke-opacity=".55"><path d="M280 74v-10M280 140v10M252 102h-10M308 102h10"/></g>
                 <g fill="#ffb39e" fill-opacity=".55"><rect x="40" y="286" width="7" height="16" rx="1"/><rect x="53" y="292" width="7" height="10" rx="1"/><rect x="66" y="282" width="7" height="20" rx="1"/><rect x="79" y="298" width="7" height="4" rx="1"/><rect x="92" y="288" width="7" height="14" rx="1"/></g>
                 <g fill="#86e8e2" fill-opacity=".4"><rect x="264" y="252" width="44" height="1.4"/><rect x="264" y="260" width="30" height="1.4"/><rect x="264" y="268" width="54" height="1.4"/></g>
-                <text x="280" y="212" fill="#ffb39e" fill-opacity=".65" font-family="monospace" font-size="8" letter-spacing="1.5">T+0</text>
               </svg>
             </div>
           </div>
@@ -606,7 +577,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
               <circle cx="120" cy="100" r="3" fill="#86e8e2"/>
               <circle cx="120" cy="100" r="16" fill="#86e8e2" fill-opacity=".07"/>
               <g fill="#86e8e2" fill-opacity=".45"><circle cx="96" cy="58" r="1.5"/><circle cx="142" cy="76" r="1.5"/><circle cx="104" cy="126" r="1.5"/><circle cx="140" cy="142" r="1.5"/><circle cx="120" cy="100" r="1.5"/></g>
-              <text x="12" y="26" fill="#f1ebe2" fill-opacity=".3" font-family="monospace" font-size="7" letter-spacing="1.6">BODY SCAN / AVATAR FIT</text>
             </svg>
           </div>
           <h3>FashionFit<small>Capstone · 4인 팀</small></h3>
@@ -632,7 +602,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
               <circle cx="60" cy="118" r="18" fill="url(#a3r)"/><circle cx="60" cy="118" r="3.6" fill="#ffb39e"/>
               <circle cx="180" cy="84" r="18" fill="url(#a3c)"/><circle cx="180" cy="84" r="3.6" fill="#86e8e2"/>
               <path d="M78 112c14-10 32-14 62-14" stroke="#f1ebe2" stroke-opacity=".18" stroke-dasharray="1 5"/>
-              <text x="12" y="26" fill="#f1ebe2" fill-opacity=".3" font-family="monospace" font-size="7" letter-spacing="1.6">DIRECT / SIMILAR</text>
               </svg>
           </div>
           <h3>CoupleReels<small>Personal App · Android</small></h3>
@@ -665,7 +634,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
                 <circle cx="190" cy="85" r="5" fill="#ffb39e"/><circle cx="190" cy="85" r="14" stroke="#ffb39e" stroke-opacity=".35"/>
                 <circle cx="290" cy="40" r="5" fill="#8098ff"/><circle cx="290" cy="40" r="14" stroke="#8098ff" stroke-opacity=".35"/>
                 <g stroke="#f1ebe2" stroke-opacity=".12"><path d="M40 205h350M40 205v-6M90 205v-6M140 205v-6M190 205v-6M240 205v-6M290 205v-6M340 205v-6M390 205v-6"/></g>
-                <text x="40" y="24" fill="#f1ebe2" fill-opacity=".34" font-family="monospace" font-size="7" letter-spacing="1.6">DUE / DONE</text>
               </svg>
             </div>
           </div>
@@ -1069,22 +1037,12 @@ function orbitDraw(dt){
 }
 
 /* =========================================================
-   3. TERMINAL
-   ========================================================= */
-const term=$('#terminal');
-const LINES=[['$ whoami','이 지 민 / LEE JIMIN'],['$ cat profile.txt','Computer Software Student\nAI Service Developer · AX'],['$ ls projects/','ORBIT_STUDIO   FashionFit\nCoupleReels    CampusFlow'],['$ echo $MOTTO','Build fast. Verify everything.']];
-let line=0,chr=0,typeDelay=0,done=false;
-function fullTerm(){term.replaceChildren();for(const [cmd,out] of LINES){const c=document.createElement('span');c.className='prompt';c.textContent=cmd+'\n';const o=document.createElement('span');o.className='output';o.textContent=out+'\n\n';term.append(c,o)}const c=document.createElement('span');c.className='prompt';c.textContent='$ ';const cur=document.createElement('span');cur.className='cursor';term.append(c,cur);done=true}
-function typeStep(t){if(done||t<typeDelay)return;typeDelay=t+24;const [cmd,out]=LINES[line];if(chr===0){const cur=term.querySelector('.cursor');if(cur)cur.remove();const c=document.createElement('span');c.className='prompt';term.append(c)}const s=term.lastElementChild;if(chr<cmd.length){s.textContent+=cmd[chr++]}else{term.append(document.createTextNode('\n'));const o=document.createElement('span');o.className='output';o.textContent=out+'\n\n';term.append(o);line++;chr=0;typeDelay=t+320;if(line===LINES.length)fullTerm()}}
-
-/* =========================================================
-   4. MOTION / LOOP
+   3. MOTION / LOOP
    ========================================================= */
 function setMotion(p){
   paused=p;root.classList.toggle('motion-off',p);
   const b=$('#motion');b.setAttribute('aria-pressed',String(p));b.setAttribute('aria-label',p?'애니메이션 재생':'애니메이션 일시 정지');
   $('#motionIcon').textContent=p?'▶':'Ⅱ';$('#motionText').textContent=p?'Paused':'Motion';
-  if(p&&!done)fullTerm();
   if(p){draw(0);orbitDraw(0)}
 }
 $('#motion').addEventListener('click',()=>setMotion(!paused));
@@ -1092,7 +1050,7 @@ try{reduced.addEventListener('change',e=>{if(e.matches)setMotion(true)})}catch(e
 let frame=0;
 function animate(ts){
   const dt=Math.min(ts-last||16,50);last=ts;
-  if(!paused){draw(dt);orbitDraw(dt);typeStep(ts)}
+  if(!paused){draw(dt);orbitDraw(dt)}
   requestAnimationFrame(animate)
 }
 glowS=[sprite(STAR[0],.62),sprite(STAR[1],.6),sprite(STAR[2],.6)];
@@ -1113,7 +1071,7 @@ stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();l
 stage.addEventListener('pointerleave',()=>{ltx=.72;lty=.34;lOn=false});
 
 /* =========================================================
-   5. SCROLL REVEAL, RAIL, NAV
+   4. SCROLL REVEAL, RAIL, NAV
    ========================================================= */
 const revealEls=$$('.reveal');
 if('IntersectionObserver'in window){
@@ -1143,7 +1101,7 @@ function setNav(){
 setNav();window.addEventListener('scroll',setNav,{passive:true});
 
 /* =========================================================
-   6. FILTERS
+   5. FILTERS
    ========================================================= */
 const skills=$$('.skill'),fbtns=$$('[data-filter]'),readout=$('#filterReadout');
 function applyFilter(f){
@@ -1155,10 +1113,10 @@ function applyFilter(f){
 fbtns.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
 
 /* =========================================================
-   7. PROJECT DIALOG
+   6. PROJECT DIALOG
    ========================================================= */
 const projects={
-  orbit:{name:'ORBIT STUDIO',kind:'소품 판매 업무 자동화 · 1인 · 2026.11',secs:[{label:'PROBLEM',text:'캐릭터 소품을 1인으로 팔면서 품목·수수료·원가를 엑셀로 계산했는데, 상품이 늘수록 숫자가 틀어졌습니다. 포스터 만들고 판매글 쓰고 재고 확인하는 일을 매번 처음부터 다시 하는 게 제일 답답했습니다.'},{label:'BUILD & TROUBLESHOOTING',items:['혼자 쓰는 프로그램이라 서버 올리고 계정 만드는 것부터가 진입장벽이라고 봤습니다. FastAPI + SQLite + 바닐라 JS로 127.0.0.1에서만 열리는 1인용 프로그램(파일 27개, 파이썬 1,300줄)을 만들었고, 지금은 React·TypeScript·PostgreSQL·Docker 쪽으로 v2를 키우는 중입니다.','돈은 float을 쓰지 않고 Decimal로 원 단위 ROUND_HALF_UP 반올림합니다. 수수료는 (판매단가×수량−할인)에만 붙이고, 수량이 0이나 음수이거나 할인이 상품 금액보다 큰 주문은 계산 전에 거부합니다.','같은 상품 포스터가 매번 달라지는 게 문제였습니다. template에 version·locked를 두고 잠금 중 수정 요청은 HTTP 409로 막았고, 판매할 때 그 시점의 매입가·수수료·포장비를 레코드에 복사해 두어 나중에 원가를 고쳐도 과거 이익이 바뀌지 않습니다.','사진은 원본을 SHA-256 파일명으로 그대로 두고 알파 마스크만 갈아끼웁니다. 취소는 삭제 대신 status=cancelled와 재고 복구, stock_movements 기록으로 남깁니다.','v2에서는 관리자·MD·마케팅·CS 권한을 나누고 행 단위 접근 제어(RLS)까지 붙이는 중입니다.']},{label:'VERIFIED & LIMITS',items:['pytest 12건으로 수익 계산·재고·취소 복구·템플릿 잠금·포스터 매니페스트를 확인했습니다(0.61초, 실패 0건).','비공개 저장소에서 진행 중인 개인 프로젝트입니다. 코드는 공개하지 않으며, 요청 시 시연할 수 있습니다.','자동 누끼(GrabCut)는 투명 아크릴이나 복잡한 캐릭터에서 잘못 잘려 손으로 브러시 보정해야 합니다. 실제 GPT 호출과 브라우저 E2E는 키 없이 확인하지 못했고, 네이버 연동도 모의 API 단계라 매출 같은 실사용 지표는 아직 없습니다.']}],links:[],note:'비공개 진행 중 · 요청 시 시연 가능'},
+  orbit:{name:'ORBIT STUDIO',kind:'소품 판매 업무 자동화 · 1인 · 2026.11',secs:[{label:'PROBLEM',text:'캐릭터 소품을 1인으로 팔면서 품목·수수료·원가를 엑셀로 계산했는데, 상품이 늘수록 숫자가 틀어졌습니다. 포스터 만들고 판매글 쓰고 재고 확인하는 일을 매번 처음부터 다시 하는 게 제일 답답했습니다.'},{label:'BUILD & TROUBLESHOOTING',items:['혼자 쓰는 프로그램이라 서버 올리고 계정 만드는 것부터가 진입장벽이라고 봤습니다. FastAPI + SQLite + 바닐라 JS로 127.0.0.1에서만 열리는 1인용 프로그램(파일 27개, 파이썬 1,300줄)을 만들었고, 지금은 React·TypeScript·PostgreSQL·Docker 쪽으로 v2를 키우는 중입니다.','돈은 float을 쓰지 않고 Decimal로 원 단위 ROUND_HALF_UP 반올림합니다. 수수료는 (판매단가×수량−할인)에만 붙이고, 수량이 0이나 음수이거나 할인이 상품 금액보다 큰 주문은 계산 전에 거부합니다.','같은 상품 포스터가 매번 달라지는 게 문제였습니다. template에 version·locked를 두고 잠금 중 수정 요청은 HTTP 409로 막았고, 판매할 때 그 시점의 매입가·수수료·포장비를 레코드에 복사해 두어 나중에 원가를 고쳐도 과거 이익이 바뀌지 않습니다.','사진은 원본을 SHA-256 파일명으로 그대로 두고 알파 마스크만 갈아끼웁니다. 취소는 삭제 대신 status=cancelled와 재고 복구, stock_movements 기록으로 남깁니다.','v2에서는 관리자·MD·마케팅·CS 권한을 나누고 행 단위 접근 제어(RLS)까지 붙이는 중입니다.']},{label:'VERIFIED & LIMITS',items:['pytest 12건으로 수익 계산·재고·취소 복구·템플릿 잠금·포스터 매니페스트를 확인했습니다(0.61초, 실패 0건).','저장소를 공개했습니다. README의 실행 방법대로 로컬에서 직접 띄워 볼 수 있고, GPT 기능은 개인 API 키가 있어야 동작합니다.','자동 누끼(GrabCut)는 투명 아크릴이나 복잡한 캐릭터에서 잘못 잘려 손으로 브러시 보정해야 합니다. 실제 GPT 호출과 브라우저 E2E는 키 없이 확인하지 못했고, 네이버 연동도 모의 API 단계라 매출 같은 실사용 지표는 아직 없습니다.']}],links:[{label:'GitHub',href:'https://github.com/jimnnieo-svg/orbit-studio',key:true}]},
   fashion:{name:'FashionFit',kind:'Capstone · 4인 팀 · 227/313 커밋 · 최종 발표',secs:[{label:'PROBLEM',text:'옷을 온라인으로 사면 사이즈를 늘 감으로 골라야 했습니다. 전신 사진 한 장으로 치수를 뽑고 내 아바타에 옷을 입혀 보는 흐름을 팀 캡스톤으로 만들었고, 저는 그중 체형 분석·가상 피팅·인증을 맡았습니다.'},{label:'BUILD & TROUBLESHOOTING',items:['사진 기반 체형 분석 — 전신 촬영 가이드, ML Kit 관절점·MediaPipe 인체 마스크로 입력 키 기준 어깨·허리·골반 폭 추정','OpenGL ES 3D 아바타 — 치수 기반 메시 생성, 회전·확대와 옷장 의류 배치','AI 가상 피팅 — Android가 사람·의류 입력을 준비하고 FastAPI가 Genlook을 호출해 진행 상태와 결과를 돌려주는 흐름','피팅 결과가 유독 흐려서 로그를 따라가 보니, 기기용 이미지 제한이 서버 경로에도 걸려 사진이 512px로 줄어 있었습니다. 먼저 재현하고 고친 뒤 팀 기능 통합(PR #19)과 인증 복원(PR #23)을 맡았고, Galaxy S25+ 실기기에서 다시 확인했습니다.']},{label:'VERIFIED & LIMITS',items:['Galaxy S25+ 실기기에서 실제 피팅 생성과 저장·다시 열기까지 확인하고, 제 계정으로 APK 18633을 발행했습니다.','단추·무늬 같은 디테일은 아직 품질 기준에 못 미칩니다. 고친 척하지 않고 한계로 적어 두었습니다.','4인 팀 · main 313커밋 중 227커밋(72%) 기여 · 최종 발표 완료']}],links:[{label:'GitHub',href:'https://github.com/jimnnieo-svg/capston-second',key:true},{label:'소개 사이트',href:'https://fashionai-desktop-20261123.exactparakeet1.chatgpt.site/'},{label:'최종 발표 YouTube',href:'https://www.youtube.com/watch?v=6TrEPlsQ6sA'},{label:'앱 시연 YouTube',href:'https://youtu.be/IPk-p2OFO0E'}]},
   couple:{name:'CoupleReels',kind:'Personal App · Android · Kotlin',secs:[{label:'PROBLEM',text:'좋아할 것 같은 릴스를 보내주려고 링크를 복사할 때마다, 내가 저장해 둔 보관함이 통째로 보일까 봐 망설였습니다. 그래서 저장은 하되 상대에게는 직접 고른 것만 보이는 쪽으로 만들었습니다.'},{label:'BUILD & TROUBLESHOOTING',items:['기기 안 JSON 문서 하나에 ME/PARTNER 프로필을 따로 두고, 상대 화면에는 DIRECT로 직접 공유한 것만 넘깁니다. SIMILAR 원본은 URL·캡션·썸네일이 상대 UI까지 아예 전달되지 않게 막았습니다. 화면에서 숨기는 방식은 실수로 새니까요.','저장을 먼저 commit하고 분류는 classifyLater로 따로 돌립니다. 도중에 앱이 죽어도 다시 켜면 이어지고, 수동 수정·삭제가 항상 이깁니다.','저장은 되는데 내 피드에 안 보이는 버그가 있었습니다. 저장할 때 상대 피드 플래그(partnerFeed)가 켜진 채였는데, 저장 시 partnerFeed=false로 바꿔 고쳤습니다.','페이지가 로드되면 재생 성공으로 기록되던 것도 고쳐서, 로드 완료를 성공으로 치지 않고 embed.js 실패도 실패로 표시합니다.','추천은 태그 가중치로 점수를 내고 중복을 지운 뒤 최대 10개만 씁니다 (P0-3).']},{label:'VERIFIED & LIMITS',items:['P0-3 JUnit 8개 결과 파일 44건 실행 통과(실패·오류 0건) / P0-8 단위 테스트 77건·계측 테스트 2건 정의(실행 기록 미포함)','실제 두 휴대폰의 Firebase 동기화는 아직 없습니다. 지금은 한 기기 안의 로컬 두 프로필로 체험하는 단계입니다.','Instagram 실제 영상 재생은 기기·계정 조건에 따라 확인하지 못했습니다. 유사 콘텐츠 공급자가 없어서 SIMILAR는 준비 안 됨으로 표시하고, 원본을 추천인 척 돌려 쓰지 않습니다.']}],links:[{label:'GitHub',href:'https://github.com/jimnnieo-svg/couplereels-android',key:true},{label:'소개 사이트',href:'https://couplereels-jimin.exactparakeet1.chatgpt.site/'}]},
   campus:{name:'Campus Flow',kind:'Web App · Firebase · Playwright',secs:[{label:'PROBLEM',text:'과제를 목록으로만 관리하니까 이번 주에 뭐가 몰렸는지, 내가 뭘 끝냈는지가 안 보였습니다. 마감일과 완료한 날을 따로 저장하고, 달력과 주간 차트를 같은 데이터로 그리는 웹앱을 만들었습니다.'},{label:'BUILD & TROUBLESHOOTING',items:['마감일(dueDate)과 완료 시각(completedAt)을 따로 저장합니다. 달력은 마감이 몰린 날, 차트는 실제로 끝낸 날을 보여줘야 해서 하나로 쓰면 둘 다 틀어집니다.','달력과 차트가 다른 데이터를 보면 숫자가 어긋나서, Firestore 구독(onSnapshot) 하나의 결과를 둘 다 쓰게 했고 테스트로 구독이 1개인지까지 확인했습니다.','완료 시각이 없는 옛 데이터로 추이를 그리면 없는 실적이 생깁니다. 그럴 땐 차트 대신 현재 완료·미완료 개수를 보여주고, 자정 경계는 UTC 일 단위(Date.UTC/86400000)로 계산합니다. 저장이 캐시면 성공 표시를 띄우지 않습니다(hasPendingWrites·fromCache, 20초가 넘으면 연결 지연).','과제 등록·마감 필터·검색, JSON 백업·복원, Firebase 연동과 V3 벤토 레이아웃 개편(PR #1).']},{label:'VERIFIED & LIMITS',items:['모의 Firebase·Chromium 기반 Playwright 총 75건 통과 — 기본 회귀 43 + 달력 16 + 완료 차트 16. 시계를 2026-10-17로 고정해 날짜 계산이 흔들리지 않게 했습니다.','보안 규칙 firestore.rules는 필드 검증(완료 시각 ≥ 생성 시각, 수정 시각 = 서버 시각)까지 넣었지만 실제 프로젝트에 배포·검증은 안 했습니다. 그래서 운영 검증 완료라고 말하지 않습니다.','재로그인 후 유지, 두 기기 동기화, 푸시 알림은 범위 밖입니다.']}],links:[{label:'GitHub',href:'https://github.com/jimnnieo-svg/campus-flow',key:true}]}
@@ -1180,7 +1138,7 @@ $('#closeDialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 
 /* =========================================================
-   8. SPOTLIGHT + TILT
+   7. SPOTLIGHT + TILT
    ========================================================= */
 const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
 $$('.plate').forEach(p=>{
