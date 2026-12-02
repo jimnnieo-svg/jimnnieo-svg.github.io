@@ -189,7 +189,7 @@ body.has-pointer .cursor-light{opacity:1}
 
 /* ---------- projects ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
-.plate{position:relative;border:1px solid var(--line);background:linear-gradient(158deg,rgba(20,22,36,.72),rgba(8,10,18,.9));overflow:hidden;
+.plate{position:relative;border:1px solid var(--line);background:linear-gradient(158deg,rgba(18,20,34,.93),rgba(7,9,16,.97));overflow:hidden;
   transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;will-change:transform}
 .plate:before{content:"";position:absolute;inset:-1px;padding:1px;pointer-events:none;opacity:0;transition:opacity .45s;
@@ -210,7 +210,7 @@ body.has-pointer .cursor-light{opacity:1}
 .card-tag{font:9px var(--mono);letter-spacing:.2em;color:var(--rose);text-transform:uppercase;display:flex;align-items:center;gap:9px}
 .card-tag:before{content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
 .card-mark{font:8.5px var(--mono);letter-spacing:.18em;color:#5c5d6c;text-transform:uppercase}
-.card-num{position:absolute;right:clamp(12px,1.8vw,24px);bottom:clamp(0px,1vw,10px);font-family:var(--serif);font-size:clamp(56px,6.4vw,96px);line-height:.7;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.16);pointer-events:none;z-index:1;transition:-webkit-text-stroke-color .4s}
+.card-num{position:absolute;right:clamp(12px,1.8vw,24px);bottom:clamp(0px,1vw,10px);font-family:var(--serif);font-size:clamp(50px,5.4vw,80px);line-height:.7;color:transparent;-webkit-text-stroke:1px rgba(241,235,226,.12);pointer-events:none;z-index:1;transition:-webkit-text-stroke-color .4s}
 .plate:hover .card-num{-webkit-text-stroke-color:rgba(255,179,158,.3)}
 .card h3{position:relative;z-index:2;font-size:clamp(22px,2.5vw,32px);font-weight:650;letter-spacing:-.045em;line-height:1.1;margin-top:18px}
 .card h3 small{display:block;font:9px var(--mono);letter-spacing:.18em;color:var(--faint);margin-top:9px;font-weight:300;text-transform:uppercase}
@@ -584,7 +584,6 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
                 <g stroke="#ffb39e" stroke-opacity=".55"><path d="M280 74v-10M280 140v10M252 102h-10M308 102h10"/></g>
                 <g fill="#ffb39e" fill-opacity=".55"><rect x="40" y="286" width="7" height="16" rx="1"/><rect x="53" y="292" width="7" height="10" rx="1"/><rect x="66" y="282" width="7" height="20" rx="1"/><rect x="79" y="298" width="7" height="4" rx="1"/><rect x="92" y="288" width="7" height="14" rx="1"/></g>
                 <g fill="#86e8e2" fill-opacity=".4"><rect x="264" y="252" width="44" height="1.4"/><rect x="264" y="260" width="30" height="1.4"/><rect x="264" y="268" width="54" height="1.4"/></g>
-                <text x="38" y="40" fill="#f1ebe2" fill-opacity=".34" font-family="monospace" font-size="8" letter-spacing="2">LEDGER / STOCK / SETTLE</text>
                 <text x="280" y="212" fill="#ffb39e" fill-opacity=".65" font-family="monospace" font-size="8" letter-spacing="1.5">T+0</text>
               </svg>
             </div>
@@ -634,8 +633,7 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
               <circle cx="180" cy="84" r="18" fill="url(#a3c)"/><circle cx="180" cy="84" r="3.6" fill="#86e8e2"/>
               <path d="M78 112c14-10 32-14 62-14" stroke="#f1ebe2" stroke-opacity=".18" stroke-dasharray="1 5"/>
               <text x="12" y="26" fill="#f1ebe2" fill-opacity=".3" font-family="monospace" font-size="7" letter-spacing="1.6">DIRECT / SIMILAR</text>
-              <text x="168" y="176" fill="#86e8e2" fill-opacity=".55" font-family="monospace" font-size="7" letter-spacing="1.4">44 PASS</text>
-            </svg>
+              </svg>
           </div>
           <h3>CoupleReels<small>Personal App · Android</small></h3>
           <p>릴스를 보내주려고 링크를 복사하면 내 보관함 원본까지 보여야 했습니다. 직접 고른 것만 공유되는 안드로이드 앱.</p>
