@@ -347,6 +347,7 @@ dialog[open]{animation:dlgIn .45s var(--ease)}
   .sec-head{grid-template-columns:auto minmax(0,1fr);align-items:start}
   .sec-note{grid-column:2;justify-self:start;text-align:left;max-width:44ch;padding-top:8px}
   .skills-body{grid-template-columns:1fr;gap:26px}
+  .skills-body > .reveal:first-child{padding:4px clamp(14px,3.4vw,20px) 6px;background:rgba(7,9,16,.78);border:1px solid rgba(241,235,226,.09);border-radius:3px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
   .filters{flex-direction:row;flex-wrap:wrap;gap:0 14px;border-top:0;border-bottom:1px solid var(--line-soft)}
   .filters button{width:auto;flex:0 0 auto;border-bottom:0;padding:9px 0;gap:6px;font-size:9px;letter-spacing:.06em}
   .filters button[aria-pressed="true"]:before{display:none}
