@@ -181,8 +181,8 @@ body.loaded .accent-bar{width:32px}
 .phone{height:88%;aspect-ratio:1/2;border-radius:22px;border:5px solid #1b1916;overflow:hidden;background:#fff;box-shadow:0 22px 40px -22px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2)}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:center}
 
-.stage-bottom{display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 2px 14px;border-top:1px solid rgba(244,241,234,.08)}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;min-width:0;flex:1 1 auto}
+.stage-bottom{display:flex;align-items:flex-end;gap:10px;margin-top:13px;padding:12px 2px 14px;border-top:1px solid rgba(244,241,234,.08)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3px 2px;min-width:0;flex:1 1 auto}
 .tab{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0;
   font-size:9.5px;font-weight:650;letter-spacing:0;color:var(--muted);
@@ -193,7 +193,7 @@ body.loaded .accent-bar{width:32px}
 .tab:hover{background:rgba(244,241,234,.06);color:var(--ink)}
 .tab.is-active{background:rgba(232,80,31,.14);color:var(--ink);box-shadow:0 0 0 1px rgba(232,80,31,.4) inset}
 .tab.is-active .t-dot{display:block;opacity:1;transform:none}
-.stage-counter{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage-counter{margin-left:auto;padding:0 2px 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stage-counter b{color:var(--ink)}
 .stage-hint{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;font-size:9.5px;font-weight:650;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .stage-hint span{display:inline-flex;align-items:center;gap:7px}
@@ -208,38 +208,55 @@ body.loaded .accent-bar{width:32px}
 .sec-idx{font-size:11px;font-weight:650;letter-spacing:.16em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:6px}
 .sec-idx b{color:var(--ink)}
 
-/* ---------- 6. work ---------- */
-.work-list{margin-top:0}
-.work-row{
-  position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) 190px 46px;gap:26px;align-items:center;
-  padding:30px 18px 30px 16px;border-bottom:1px solid var(--line);cursor:pointer;
-  transition:background .45s var(--ease),padding .45s var(--ease);
-  text-align:left;width:100%
+/* ---------- 6. work : bento grid ---------- */
+.sec-head h2 .period{color:var(--accent)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:38px;align-items:stretch}
+.pcard{
+  position:relative;grid-column:span 4;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;min-height:264px;width:100%;
+  padding:24px 26px 22px;border:1px solid rgba(244,241,234,.10);border-radius:3px;
+  background:linear-gradient(168deg,#24211c 0%,#211e1a 56%,#1e1b17 100%);
+  text-align:left;cursor:pointer;
+  transition:border-color .45s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease)
 }
-.work-row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.work-row::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
-.work-row:hover{background:linear-gradient(90deg,rgba(232,80,31,.07),rgba(232,80,31,0) 62%)}
-.work-row:hover::before,.work-row:hover::after,.work-row:focus-visible::before,.work-row:focus-visible::after{transform:scale(1)}
-.w-idx{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .35s}
-.work-row:hover .w-idx{color:var(--accent)}
-.w-main{min-width:0}
-.w-kicker{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.w-title{position:relative;display:inline-block;margin-top:6px;font-size:clamp(1.4rem,2.5vw,2.05rem);font-weight:850;letter-spacing:-.035em;line-height:1.15;transition:transform .45s var(--ease)}
-.w-title::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.work-row:hover .w-title{transform:translateX(4px)}
-.work-row:hover .w-title::after{transform:scaleX(1)}
-.w-desc{margin-top:9px;font-size:13.5px;line-height:1.72;color:var(--muted);max-width:52ch;transition:color .35s}
-.work-row:hover .w-desc{color:var(--ink-2)}
-.w-meta{display:flex;flex-direction:column;gap:9px;font-size:11.5px;color:var(--muted)}
-.w-state{display:inline-flex;align-items:center;gap:7px;font-weight:650;color:var(--ink-2);letter-spacing:.01em}
-.w-state i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
-.w-tech{display:flex;flex-wrap:wrap;gap:6px}
-.w-tech span{border:1px solid var(--line);border-radius:100px;padding:2px 8px;font-size:10px;letter-spacing:.03em;color:var(--muted);transition:border-color .35s,color .35s}
-.work-row:hover .w-tech span{border-color:rgba(232,80,31,.35);color:var(--ink-2)}
-.w-go{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .35s}
-.w-go svg{transition:transform .45s var(--ease)}
-.work-row:hover .w-go{color:var(--accent)}
-.work-row:hover .w-go svg{transform:translateX(6px)}
+.pcard.w7{grid-column:span 7}
+.pcard.w5{grid-column:span 5}
+.pcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .55s var(--ease);
+  background:radial-gradient(125% 95% at 100% 0%,rgba(232,80,31,.14),rgba(232,80,31,.03) 46%,transparent 66%)}
+.pcard::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:3;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,transparent,rgba(232,80,31,.85),transparent);transition:transform .65s var(--ease)}
+.pcard:hover,.pcard:focus-visible{border-color:rgba(232,80,31,.48);transform:translateY(-3px);box-shadow:0 28px 54px -36px rgba(0,0,0,.95)}
+.pcard:hover::before,.pcard:hover::after,.pcard:focus-visible::before,.pcard:focus-visible::after{opacity:1;transform:scaleX(1)}
+.pc-top{position:relative;z-index:2;display:flex;align-items:center;gap:9px;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8e8779}
+.pc-top i{width:5px;height:5px;border:1px solid rgba(232,80,31,.75);border-radius:50%;flex:none}
+.pc-idx{color:var(--accent);font-variant-numeric:tabular-nums}
+.pc-sep{color:#5d584f}
+.pc-tag{color:#9c9587}
+.pc-title{position:relative;z-index:2;margin-top:16px;font-size:clamp(1.45rem,2.3vw,1.95rem);font-weight:850;letter-spacing:-.04em;line-height:1.1;transition:transform .45s var(--ease)}
+.pcard:hover .pc-title{transform:translateX(4px)}
+.pc-meta{position:relative;z-index:2;margin-top:9px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8e8779}
+.pc-desc{position:relative;z-index:2;margin-top:14px;max-width:32ch;font-size:13px;line-height:1.74;color:#c3bcaf;transition:color .4s}
+.pcard.w7 .pc-desc,.pcard.w5 .pc-desc{max-width:38ch}
+.pcard:hover .pc-desc{color:#ded7c8}
+.pc-foot{position:relative;z-index:2;margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#8a8375;transition:color .4s}
+.pc-chips span::before{content:"[ ";color:#5f5a51}
+.pc-chips span::after{content:" ]";color:#5f5a51}
+.pcard:hover .pc-chips{color:#b9b1a1}
+.pc-go{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:#cfc8b9;white-space:nowrap;transition:color .35s,gap .45s var(--ease)}
+.pc-go svg{color:var(--accent);flex:none;transition:transform .45s var(--ease)}
+.pcard:hover .pc-go{color:#fff;gap:11px}
+.pcard:hover .pc-go svg{transform:translate(3px,-3px)}
+.pc-art{position:absolute;right:-16px;top:0;bottom:0;z-index:1;width:47%;display:flex;align-items:center;justify-content:flex-end;opacity:.4;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%);mask-image:linear-gradient(to right,transparent 0%,#000 38%);
+  transition:opacity .55s var(--ease),transform .8s var(--ease)}
+.pc-art svg{width:100%;height:100%;max-height:250px}
+.pcard:hover .pc-art{opacity:.62;transform:translateX(-5px)}
+.pcard:not(.w7):not(.w5) .pc-art{opacity:.26;width:52%}
+.pcard:not(.w7):not(.w5):hover .pc-art,.pcard:not(.w7):not(.w5):focus-visible .pc-art{opacity:.42}
+.pc-num{position:absolute;right:16px;bottom:-18px;z-index:1;font-size:clamp(66px,7.4vw,108px);font-weight:900;letter-spacing:-.06em;line-height:.8;
+  color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.09);pointer-events:none;transition:-webkit-text-stroke-color .55s}
+.pcard:hover .pc-num{-webkit-text-stroke-color:rgba(232,80,31,.24)}
 
 /* ---------- 7. stack ---------- */
 .stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
@@ -334,15 +351,17 @@ footer .to-top:hover svg{transform:translateY(-3px)}
 /* ---------- 11. motion ---------- */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
-.js .work-row{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease),background .45s var(--ease)}
-.js .work-row.in{opacity:1;transform:none}
+.js .pcard{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .45s var(--ease),box-shadow .5s var(--ease)}
+.js .pcard.in{opacity:1;transform:none}
+.js .pcard.in:hover{transform:translateY(-3px)}
 body.loaded .hero-copy .reveal{opacity:1;transform:none}
 .hero-copy .reveal{transition-delay:calc(var(--d,0)*85ms + 120ms)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
-  .js .reveal,.js .work-row{opacity:1 !important;transform:none !important}
+  .js .reveal,.js .pcard{opacity:1 !important;transform:none !important}
+  .pcard:hover,.pcard:focus-visible{transform:none !important}
   .h1-line>span{transform:none !important}
   .h1-line .u::after{transform:scaleX(1) !important}
   h1 .period{animation:none !important;opacity:1 !important;transform:none !important}
@@ -355,7 +374,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .hero-grid{grid-template-columns:1fr;gap:52px}
   .hero-stage{max-width:640px}
   .hero-foot{margin-top:52px}
-  .work-row{grid-template-columns:42px minmax(0,1fr) 160px 34px;gap:20px}
+  .pcard{min-height:250px;padding:22px 22px 20px}
   .about-grid{grid-template-columns:1fr;gap:44px}
   .record{position:static}
 }
@@ -369,13 +388,11 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .sec-head h2{margin-top:14px}
   .sec-idx{padding-bottom:0}
   .stack-grid{grid-template-columns:1fr;gap:0}
-  .work-row{grid-template-columns:34px minmax(0,1fr) 30px;gap:10px 14px;padding:24px 10px 24px 8px;grid-template-areas:"idx main go" ". meta ."}
-  .w-idx{grid-area:idx;align-self:start;padding-top:3px}
-  .w-main{grid-area:main}
-  .w-go{grid-area:go;align-self:start;padding-top:6px}
-  .w-meta{grid-area:meta;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:2px}
-  .w-title{font-size:1.55rem}
-  .w-desc{font-size:12.5px}
+  .bento{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .pcard,.pcard.w7,.pcard.w5{grid-column:1/-1;min-height:236px;padding:22px 22px 20px}
+  .pc-art{width:42%;opacity:.26}
+  .pc-desc{max-width:none;font-size:12.5px;padding-right:6%}
+  .pc-title{font-size:1.55rem}
   .hero-meta{max-width:none}
   .shot-area{aspect-ratio:1/1}
   .shot:not(.phone-shot) img{object-fit:contain}
@@ -411,8 +428,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .stage-top .s-badge{font-size:8.5px;padding:2px 7px}
   .stage-bottom{padding:9px 0 10px}
   .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
-  .tab{justify-content:center;font-size:10px;padding:8px 8px;border:1px solid rgba(244,241,234,.12)}
-  .tab[data-target="about"]{grid-column:1/-1}
+  .tab{justify-content:center;font-size:9.5px;padding:8px 4px;border:1px solid rgba(244,241,234,.12)}
   .tab.is-active{border-color:rgba(232,80,31,.5);box-shadow:none}
   .stage-counter{display:none}
   .stage-hint{font-size:8.5px;letter-spacing:.16em}
@@ -420,10 +436,14 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .phone-side .ps-label{font-size:8.5px}
   .ps-num{font-size:26px}
   .shot.phone-shot{padding:5% 5%;gap:10px}
-  .work-row{grid-template-columns:28px minmax(0,1fr) 24px;gap:10px}
-  .w-kicker{font-size:8.5px;letter-spacing:.16em}
-  .w-desc{max-width:none}
-  .w-go span{display:none}
+  .pcard,.pcard.w7,.pcard.w5{min-height:224px;padding:20px 18px 18px}
+  .pc-top{font-size:8.5px;letter-spacing:.16em}
+  .pc-title{font-size:1.4rem}
+  .pc-desc{padding-right:0;font-size:12.5px}
+  .pc-art{width:46%;opacity:.2;right:-24px}
+  .pc-num{font-size:72px;right:12px}
+  .pc-foot{flex-direction:column;align-items:flex-start;gap:12px;padding-top:18px}
+  .pc-chips{font-size:8.5px;letter-spacing:.1em}
   .mail{font-size:1.16rem;gap:10px}
   .contact-links a{height:42px;padding:0 15px;font-size:12px}
   footer .wrap{flex-direction:column;align-items:flex-start}
@@ -456,6 +476,11 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
 .ld.warn .val{color:#a9a294}
 .ld.dim .key{color:#9a9384}
 .ld.dim .val{color:#8b8577}
+/* About Me reads as an English profile: one label column, one value column */
+.log[data-shot="about"] .ld{grid-template-columns:58px minmax(0,1fr);gap:0 12px}
+.log[data-shot="about"] .ld .key{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;color:#e8e2d4}
+.log[data-shot="about"] .ld.wide .key{grid-column:2}
+.log[data-shot="about"] .lc.out{white-space:normal}
 .log-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px;border-top:1px solid rgba(244,241,234,.09);background:#17160f;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Pretendard',monospace;font-size:9px;letter-spacing:.06em;color:#7d776a;flex:none}
 .log-foot b{color:#d8d2c3;font-weight:600}
 .gap{height:4px}
@@ -467,18 +492,16 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .log-body{padding:16px 15px;font-size:11.2px;line-height:1.95}
   .ld{grid-template-columns:42px 118px minmax(0,1fr);gap:0 8px}
   .ld .key{font-size:10.5px}
-  .log[data-shot="about"] .ld{grid-template-columns:42px 150px minmax(0,1fr)}
+  .log[data-shot="about"] .ld{grid-template-columns:52px minmax(0,1fr)}
 }
 @media (max-width:520px){
   .log-area{aspect-ratio:1/1}
   .log-body{padding:13px 11px;font-size:9.4px;line-height:1.8}
   .lc{gap:6px}
   .lc.out{padding-left:12px}
-  .log[data-shot="about"] .ld{grid-template-columns:34px minmax(0,1fr);gap:0 8px}
-  .log[data-shot="about"] .ld .key{grid-column:2;white-space:normal;overflow:visible;text-overflow:clip}
-  .log[data-shot="about"] .ld .val{grid-column:2;white-space:normal;overflow:visible;text-overflow:clip;font-size:9.5px}
-  .log[data-shot="about"] .ld.wide .key{grid-column:2}
-  .log[data-shot="about"] .lc.out{white-space:normal}
+  .log[data-shot="about"] .ld{grid-template-columns:46px minmax(0,1fr);gap:0 8px}
+  .log[data-shot="about"] .ld .key{font-size:10px}
+  .log[data-shot="about"] .ld .val{grid-column:2}
   .log[data-shot="about"] .only-wide{display:none}
   .ld{grid-template-columns:32px 84px minmax(0,1fr);gap:0 6px}
   .ld .tag{font-size:8px;letter-spacing:.04em}
@@ -536,7 +559,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
           <div class="hero-meta reveal" style="--d:3">
             <div><b>150</b><span>통과한 테스트</span></div>
             <div><b>0</b><span>실패·오류 테스트</span></div>
-            <div><b>4</b><span>설계·검증을 맡은 시스템</span></div>
+            <div><b>5</b><span>설계·검증을 맡은 시스템</span></div>
             <div><b>2,294</b><span>백엔드 코드 · FastAPI</span></div>
           </div>
           <div class="cta reveal" style="--d:4">
@@ -563,19 +586,19 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
                     <div class="log-body">
                       <div class="lc"><i class="p">$</i><b>whoami</b></div>
                       <div class="gap"></div>
-                      <div class="ld"><i class="tag">NAME</i><b class="key">이지민</b><span class="val">Jimin Lee</span></div>
-                      <div class="ld"><i class="tag">ROLE</i><b class="key">Backend · Automation</b><span class="val">Android</span></div>
-                      <div class="ld"><i class="tag">EDU</i><b class="key">재능대 컴퓨터소프트웨어학과</b><span class="val">2027.02 졸업 예정</span></div>
-                      <div class="ld"><i class="tag">STACK</i><b class="key">Python · FastAPI</b><span class="val">Kotlin · Jetpack Compose · Playwright · Docker</span></div>
+                      <div class="ld"><i class="tag">NAME</i><b class="key">Jimin Lee</b></div>
+                      <div class="ld"><i class="tag">ROLE</i><b class="key">Backend · Automation · Android</b></div>
+                      <div class="ld"><i class="tag">EDU</i><b class="key">JEI Univ. · Computer Software</b></div>
+                      <div class="ld"><i class="tag">STACK</i><b class="key">Python · FastAPI · Kotlin · Jetpack Compose · Playwright · Docker</b></div>
                       <div class="gap"></div>
                       <div class="lc only-wide"><i class="p">$</i><b>ls ~/work</b></div>
-                      <div class="lc out only-wide">orbit-studio  fashionfit  couplereels  campus-flow</div>
+                      <div class="lc out only-wide">orbit-studio  fashionfit  catchtable-ux  couplereels  campus-flow</div>
                       <div class="gap"></div>
-                      <div class="ld wide"><i class="tag">MOTTO</i><b class="key">가설은 빠르게 만들고, 결과는 끝까지 검증한다.</b></div>
+                      <div class="ld wide"><i class="tag">MOTTO</i><b class="key">Build fast. Verify every line.</b></div>
                       <div class="gap"></div>
                       <div class="lc"><i class="p">$</i><span class="caret"></span></div>
                     </div>
-                    <div class="log-foot"><span><b>이지민 · Jimin Lee</b></span><span>2027.02 졸업 예정</span></div>
+                    <div class="log-foot"><span><b>Jimin Lee · Backend &amp; Product</b></span><span>JEI Univ.</span></div>
                   </div>
 
                   <div class="log" data-shot="orbit">
@@ -616,6 +639,23 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
                     <div class="log-foot"><span><b>BUILD SUCCESSFUL</b></span><span>0 failed · Galaxy S25+</span></div>
                   </div>
 
+                  <div class="log" data-shot="catchtable">
+                    <div class="log-bar"><b>jimin@orbit</b><span>catchtable-ux · figma</span><span class="lb-ok">exit 0</span></div>
+                    <div class="log-body">
+                      <div class="lc"><i class="p">$</i><b>cat catchtable-ux/research.md</b></div>
+                      <div class="gap"></div>
+                      <div class="ld"><i class="tag">SURVEY</i><b class="key">32명 중 68.8%</b><span class="val">불가 사유·재접수 시점</span></div>
+                      <div class="ld"><i class="tag">AS-IS</i><b class="key">바로가기 20개</b><span class="val">이유·다음 행동 없음</span></div>
+                      <div class="gap"></div>
+                      <div class="lc"><i class="p">$</i><b>cat catchtable-ux/flow.txt</b></div>
+                      <div class="ld"><i class="tag">FLOW</i><b class="key">홈 → 마감 → 대안</b><span class="val">Figma 발표 모드</span></div>
+                      <div class="ld"><i class="tag">CHECK</i><b class="key">1 → 2 → 3 → 2 → 1</b><span class="val">편집 순서 유지</span></div>
+                      <div class="ld"><i class="tag">SCROLL</i><b class="key">390px · 1,170px 메뉴</b><span class="val">가로 스크롤로 위임</span></div>
+                      <div class="lc"><i class="p">$</i><span class="caret"></span></div>
+                    </div>
+                    <div class="log-foot"><span><b>Figma · 3 screens</b></span><span>survey 32 · 68.8%</span></div>
+                  </div>
+
                   <div class="log" data-shot="couplereels">
                     <div class="log-bar"><b>jimin@orbit</b><span>couplereels-android · main</span><span class="lb-ok">exit 0</span></div>
                     <div class="log-body">
@@ -653,10 +693,11 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
                     <button class="tab is-active" role="tab" aria-selected="true" data-target="about" id="tab-about" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">About Me</span></button>
                     <button class="tab" role="tab" aria-selected="false" data-target="orbit" id="tab-orbit" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">ORBIT STUDIO</span></button>
                     <button class="tab" role="tab" aria-selected="false" data-target="fashionfit" id="tab-fashionfit" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">FashionFit</span></button>
+                    <button class="tab" role="tab" aria-selected="false" data-target="catchtable" id="tab-catchtable" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">CATCHTABLE</span></button>
                     <button class="tab" role="tab" aria-selected="false" data-target="couplereels" id="tab-couplereels" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">CoupleReels</span></button>
                     <button class="tab" role="tab" aria-selected="false" data-target="campusflow" id="tab-campusflow" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">Campus Flow</span></button>
                   </div>
-                  <span class="stage-counter"><b id="shotCur">01</b> / 05</span>
+                  <span class="stage-counter"><b id="shotCur">01</b> / 06</span>
                 </div>
               </div>
             </div>
@@ -680,76 +721,164 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     <div class="wrap">
       <header class="sec-head reveal">
         <div class="l">
-          <p class="eyebrow"><span class="dot"></span>Selected Work</p>
-          <h2 id="workTitle">문제 정의에서 검증까지.</h2>
-          <p>행을 누르면 문제 정의 → 핵심 구현 → 검증 결과 → 다음 단계 순으로 펼쳐집니다. 모든 숫자는 실행 로그로 확인한 값입니다.</p>
+          <p class="eyebrow"><span class="dot"></span>Selected Work · 05</p>
+          <h2 id="workTitle" lang="en">Featured Projects<span class="period">.</span></h2>
+          <p>카드를 누르면 문제 정의 → 핵심 구현 → 검증 결과 → 다음 단계 순으로 펼쳐집니다. 화면이 아니라 실행 로그로 확인한 숫자만 적었습니다.</p>
         </div>
         <span class="sec-idx"><b>02</b> / 04</span>
       </header>
 
-      <div class="work-list" id="workList">
-        <article class="work-row" role="button" tabindex="0" aria-haspopup="dialog" data-project="orbit">
-          <span class="w-idx">01</span>
-          <div class="w-main">
-            <p class="w-kicker">Backend · Automation · 단독</p>
-            <h3 class="w-title">ORBIT STUDIO</h3>
-            <p class="w-desc">상품이 늘수록 틀어지던 원가·수수료 계산을, 판매 시점 값을 고정하는 구조로 바꾼 1인용 로컬 서비스.</p>
+      <div class="bento" id="workList">
+
+        <article class="pcard w7" role="button" tabindex="0" aria-haspopup="dialog" data-project="orbit">
+          <div class="pc-top"><i></i><span class="pc-idx">01</span><span class="pc-sep">/</span><span class="pc-tag">Automation</span></div>
+          <h3 class="pc-title">ORBIT STUDIO</h3>
+          <p class="pc-meta">소품 판매 운영 · 1인 · 2026.11</p>
+          <p class="pc-desc">상품이 늘수록 흔들리던 원가·수수료 계산을, 판매 시점 값을 고정하는 구조로 바꾼 1인용 로컬 서비스.</p>
+          <div class="pc-foot">
+            <span class="pc-chips"><span>Python</span><span>FastAPI</span><span>SQLite</span></span>
+            <span class="pc-go">프로젝트 상세 보기 <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="w-meta">
-            <span class="w-state"><i></i>로컬에서 사용 중</span>
-            <div class="w-tech"><span>Python</span><span>FastAPI</span><span>SQLite</span></div>
+          <div class="pc-art" aria-hidden="true">
+            <svg viewBox="0 0 360 320" fill="none" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="bo1g" x1="40" y1="270" x2="320" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#e8501f" stop-opacity=".12"/><stop offset=".55" stop-color="#e8501f" stop-opacity=".85"/><stop offset="1" stop-color="#f4f1ea" stop-opacity=".5"/></linearGradient>
+                <radialGradient id="bo1r"><stop stop-color="#e8501f" stop-opacity=".5"/><stop offset="1" stop-color="#e8501f" stop-opacity="0"/></radialGradient>
+                <radialGradient id="bo1c"><stop stop-color="#f4f1ea" stop-opacity=".32"/><stop offset="1" stop-color="#f4f1ea" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g stroke="#f4f1ea" stroke-opacity=".06"><path d="M0 70h360M0 140h360M0 210h360M0 280h360M70 0v320M140 0v320M210 0v320M280 0v320"/></g>
+              <ellipse cx="196" cy="176" rx="152" ry="86" transform="rotate(-17 196 176)" stroke="#e8501f" stroke-opacity=".14" stroke-dasharray="1 8"/>
+              <ellipse cx="196" cy="176" rx="122" ry="66" transform="rotate(-17 196 176)" stroke="#f4f1ea" stroke-opacity=".08" stroke-dasharray="1 10"/>
+              <g stroke="#f4f1ea" stroke-opacity=".1"><path d="M236 236h86M236 247h64M236 258h96M236 269h48"/></g>
+              <g fill="#f4f1ea" fill-opacity=".18"><circle cx="236" cy="236" r="1.2"/><circle cx="236" cy="247" r="1.2"/><circle cx="236" cy="258" r="1.2"/><circle cx="236" cy="269" r="1.2"/></g>
+              <path d="M38 268h52v-58h58v-56h62v-52h70" stroke="url(#bo1g)" stroke-width="1.6"/>
+              <path d="M38 268h52v-58h58v-56h62v-52h70" stroke="#e8501f" stroke-opacity=".26" stroke-dasharray="2 7"/>
+              <g stroke="#f4f1ea" stroke-opacity=".14"><path d="M38 268h6M90 210h6M148 154h6M210 102h6M280 102h6"/></g>
+              <circle cx="38" cy="268" r="3.2" fill="#e8501f"/>
+              <circle cx="90" cy="210" r="2.8" fill="#f4f1ea" fill-opacity=".55"/>
+              <circle cx="148" cy="154" r="2.8" fill="#f4f1ea" fill-opacity=".55"/>
+              <circle cx="210" cy="102" r="13" fill="url(#bo1c)"/>
+              <circle cx="210" cy="102" r="3.6" fill="#f4f1ea" fill-opacity=".8"/>
+              <circle cx="280" cy="102" r="12" fill="url(#bo1r)"/>
+              <circle cx="280" cy="102" r="4.4" fill="#e8501f"/>
+              <g stroke="#e8501f" stroke-opacity=".5"><path d="M280 74v-10M280 140v10M252 102h-10M308 102h10"/></g>
+              <g fill="#e8501f" fill-opacity=".5"><rect x="40" y="286" width="7" height="16" rx="1"/><rect x="53" y="292" width="7" height="10" rx="1"/><rect x="66" y="282" width="7" height="20" rx="1"/><rect x="79" y="298" width="7" height="4" rx="1"/><rect x="92" y="288" width="7" height="14" rx="1"/></g>
+              <g fill="#f4f1ea" fill-opacity=".2"><rect x="264" y="252" width="44" height="1.4"/><rect x="264" y="260" width="30" height="1.4"/><rect x="264" y="268" width="54" height="1.4"/></g>
+              <text x="280" y="212" fill="#e8501f" fill-opacity=".6" font-family="monospace" font-size="8" letter-spacing="1.5">T+0</text>
+            </svg>
           </div>
-          <span class="w-go" aria-hidden="true">
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M9.4 1.4 14 6l-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <span class="pc-num" aria-hidden="true">01</span>
         </article>
 
-        <article class="work-row" role="button" tabindex="0" aria-haspopup="dialog" data-project="fashion">
-          <span class="w-idx">02</span>
-          <div class="w-main">
-            <p class="w-kicker">Capstone · 4인 팀 · Android</p>
-            <h3 class="w-title">FashionFit</h3>
-            <p class="w-desc">전신 사진 한 장으로 치수를 뽑아 아바타에 옷을 입히는 팀 캡스톤. 체형 분석·3D 아바타·피팅 파이프라인을 맡았습니다.</p>
+        <article class="pcard w5" role="button" tabindex="0" aria-haspopup="dialog" data-project="fashion">
+          <div class="pc-top"><i></i><span class="pc-idx">02</span><span class="pc-sep">/</span><span class="pc-tag">Capstone</span></div>
+          <h3 class="pc-title">FashionFit</h3>
+          <p class="pc-meta">4인 팀 · Android · 2026</p>
+          <p class="pc-desc">전신 사진 한 장으로 치수를 뽑아 아바타에 옷을 입히는 팀 캡스톤. 체형 분석·가상 피팅·인증을 맡았습니다.</p>
+          <div class="pc-foot">
+            <span class="pc-chips"><span>Kotlin</span><span>FastAPI</span><span>OpenGL ES</span></span>
+            <span class="pc-go">프로젝트 상세 보기 <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="w-meta">
-            <span class="w-state"><i></i>실기기 검증 완료</span>
-            <div class="w-tech"><span>Kotlin</span><span>FastAPI</span><span>OpenGL ES</span></div>
+          <div class="pc-art" aria-hidden="true">
+            <svg viewBox="0 0 240 200" fill="none">
+              <defs><linearGradient id="bo2g" x1="120" y1="10" x2="120" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#f4f1ea" stop-opacity=".6"/><stop offset=".55" stop-color="#d99a63" stop-opacity=".45"/><stop offset="1" stop-color="#e8501f" stop-opacity=".4"/></linearGradient></defs>
+              <g stroke="#f4f1ea" stroke-opacity=".06"><path d="M0 50h240M0 100h240M0 150h240M60 0v200M120 0v200M180 0v200"/></g>
+              <ellipse cx="120" cy="100" rx="52" ry="82" stroke="url(#bo2g)" stroke-width="1.2"/>
+              <ellipse cx="120" cy="100" rx="36" ry="72" stroke="#f4f1ea" stroke-opacity=".2" stroke-width=".9"/>
+              <ellipse cx="120" cy="100" rx="19" ry="60" stroke="#f4f1ea" stroke-opacity=".14" stroke-width=".9" stroke-dasharray="2 5"/>
+              <path d="M68 70h104M64 100h112M70 132h100" stroke="#f4f1ea" stroke-opacity=".18"/>
+              <path d="M56 70h-10M56 100h-10M56 132h-10" stroke="#e8501f" stroke-opacity=".45"/>
+              <circle cx="120" cy="100" r="2.8" fill="#f4f1ea" fill-opacity=".8"/>
+              <circle cx="120" cy="100" r="15" fill="#f4f1ea" fill-opacity=".06"/>
+              <g fill="#f4f1ea" fill-opacity=".35"><circle cx="96" cy="58" r="1.4"/><circle cx="142" cy="76" r="1.4"/><circle cx="104" cy="126" r="1.4"/><circle cx="140" cy="142" r="1.4"/></g>
+              <circle cx="140" cy="142" r="2.4" fill="#e8501f" fill-opacity=".8"/>
+              <text x="12" y="26" fill="#f4f1ea" fill-opacity=".28" font-family="monospace" font-size="7" letter-spacing="1.6">BODY SCAN / AVATAR FIT</text>
+            </svg>
           </div>
-          <span class="w-go" aria-hidden="true">
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M9.4 1.4 14 6l-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <span class="pc-num" aria-hidden="true">02</span>
         </article>
 
-        <article class="work-row" role="button" tabindex="0" aria-haspopup="dialog" data-project="couple">
-          <span class="w-idx">03</span>
-          <div class="w-main">
-            <p class="w-kicker">Android · Kotlin · 개인</p>
-            <h3 class="w-title">CoupleReels</h3>
-            <p class="w-desc">저장은 내 것, 공유는 직접 고른 것만. 노출 범위를 화면이 아니라 데이터 계층에서 분리한 Android 앱.</p>
+        <article class="pcard" role="button" tabindex="0" aria-haspopup="dialog" data-project="catchtable">
+          <div class="pc-top"><i></i><span class="pc-idx">03</span><span class="pc-sep">/</span><span class="pc-tag">UX / UI</span></div>
+          <h3 class="pc-title">CATCHTABLE UX</h3>
+          <p class="pc-meta">수업 개인 프로젝트 · Figma · 2026.10</p>
+          <p class="pc-desc">설문 32명 중 68.8%가 원한 웨이팅 불가 사유·대체 매장 탐색 플로우와 개인화 홈을 Figma 프로토타입으로 설계·검증했습니다.</p>
+          <div class="pc-foot">
+            <span class="pc-chips"><span>Figma</span><span>UX Research</span><span>Prototype</span></span>
+            <span class="pc-go">프로젝트 상세 보기 <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="w-meta">
-            <span class="w-state"><i></i>JUnit 44건 통과</span>
-            <div class="w-tech"><span>Kotlin</span><span>JUnit 44</span><span>JSON</span></div>
+          <div class="pc-art" aria-hidden="true">
+            <svg viewBox="0 0 300 220" fill="none">
+              <g stroke="#f4f1ea" stroke-opacity=".06"><path d="M0 55h300M0 110h300M0 165h300M75 0v220M150 0v220M225 0v220"/></g>
+              <g stroke="#f4f1ea" stroke-opacity=".22"><rect x="18" y="58" width="56" height="104" rx="7"/><rect x="96" y="58" width="56" height="104" rx="7"/><rect x="174" y="58" width="56" height="104" rx="7"/></g>
+              <g fill="#f4f1ea" fill-opacity=".14"><rect x="27" y="70" width="38" height="4" rx="2"/><rect x="105" y="70" width="38" height="4" rx="2"/><rect x="183" y="70" width="38" height="4" rx="2"/></g>
+              <g fill="#e8501f" fill-opacity=".55"><rect x="27" y="82" width="26" height="3" rx="1.5"/><rect x="105" y="82" width="34" height="3" rx="1.5"/><rect x="183" y="82" width="46" height="3" rx="1.5"/></g>
+              <g fill="#f4f1ea" fill-opacity=".1"><rect x="27" y="96" width="38" height="26" rx="2"/><rect x="105" y="96" width="38" height="26" rx="2"/><rect x="183" y="96" width="38" height="26" rx="2"/></g>
+              <rect x="27" y="132" width="38" height="6" rx="3" fill="#e8501f" fill-opacity=".5"/>
+              <rect x="105" y="132" width="38" height="6" rx="3" fill="#f4f1ea" fill-opacity=".12"/>
+              <rect x="183" y="132" width="38" height="6" rx="3" fill="#f4f1ea" fill-opacity=".12"/>
+              <g stroke="#e8501f" stroke-opacity=".5" stroke-linecap="round"><path d="M78 108h12M86 104l5 4-5 4M156 108h12M164 104l5 4-5 4"/></g>
+              <path d="M202 178c14 20-66 20-52 0" stroke="#f4f1ea" stroke-opacity=".18" stroke-dasharray="2 6"/>
+              <text x="18" y="204" fill="#f4f1ea" fill-opacity=".26" font-family="monospace" font-size="7" letter-spacing="1.6">01 → 02 → 03 → 02 → 01</text>
+            </svg>
           </div>
-          <span class="w-go" aria-hidden="true">
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M9.4 1.4 14 6l-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <span class="pc-num" aria-hidden="true">03</span>
         </article>
 
-        <article class="work-row" role="button" tabindex="0" aria-haspopup="dialog" data-project="campus">
-          <span class="w-idx">04</span>
-          <div class="w-main">
-            <p class="w-kicker">Web App · Firebase · Playwright</p>
-            <h3 class="w-title">Campus Flow</h3>
-            <p class="w-desc">마감일과 완료한 날을 다른 축으로 저장해, 달력과 차트가 같은 사실을 보게 만든 과제 관리 웹앱.</p>
+        <article class="pcard" role="button" tabindex="0" aria-haspopup="dialog" data-project="couple">
+          <div class="pc-top"><i></i><span class="pc-idx">04</span><span class="pc-sep">/</span><span class="pc-tag">Personal app</span></div>
+          <h3 class="pc-title">CoupleReels</h3>
+          <p class="pc-meta">Android · Kotlin · 2026</p>
+          <p class="pc-desc">저장은 내 것, 공유는 직접 고른 것만. 노출 범위를 화면이 아니라 데이터 계층에서 분리한 Android 앱.</p>
+          <div class="pc-foot">
+            <span class="pc-chips"><span>Kotlin</span><span>Compose</span><span>JUnit 44</span></span>
+            <span class="pc-go">프로젝트 상세 보기 <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="w-meta">
-            <span class="w-state"><i></i>E2E 75건 통과</span>
-            <div class="w-tech"><span>JavaScript</span><span>Firebase</span><span>Playwright 75</span></div>
+          <div class="pc-art" aria-hidden="true">
+            <svg viewBox="0 0 240 200" fill="none">
+              <defs>
+                <linearGradient id="bo3g" x1="40" y1="160" x2="200" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#e8501f" stop-opacity=".5"/><stop offset="1" stop-color="#f4f1ea" stop-opacity=".5"/></linearGradient>
+                <radialGradient id="bo3r"><stop stop-color="#e8501f" stop-opacity=".55"/><stop offset="1" stop-color="#e8501f" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g stroke="#f4f1ea" stroke-opacity=".06"><path d="M0 50h240M0 100h240M0 150h240M60 0v200M120 0v200M180 0v200"/></g>
+              <ellipse cx="120" cy="100" rx="86" ry="34" transform="rotate(-18 120 100)" stroke="url(#bo3g)" stroke-width="1.2"/>
+              <ellipse cx="120" cy="100" rx="76" ry="30" transform="rotate(24 120 100)" stroke="url(#bo3g)" stroke-width="1.1" stroke-opacity=".7"/>
+              <ellipse cx="120" cy="100" rx="40" ry="16" transform="rotate(-18 120 100)" stroke="#f4f1ea" stroke-opacity=".18" stroke-dasharray="2 5"/>
+              <circle cx="60" cy="118" r="17" fill="url(#bo3r)"/><circle cx="60" cy="118" r="3.4" fill="#e8501f"/>
+              <circle cx="180" cy="84" r="17" fill="url(#bo3r)"/><circle cx="180" cy="84" r="3.4" fill="#f4f1ea" fill-opacity=".8"/>
+              <path d="M78 112c14-10 32-14 62-14" stroke="#f4f1ea" stroke-opacity=".16" stroke-dasharray="1 5"/>
+              <text x="12" y="26" fill="#f4f1ea" fill-opacity=".28" font-family="monospace" font-size="7" letter-spacing="1.6">DIRECT / SIMILAR</text>
+            </svg>
           </div>
-          <span class="w-go" aria-hidden="true">
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h13M9.4 1.4 14 6l-4.6 4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <span class="pc-num" aria-hidden="true">04</span>
+        </article>
+
+        <article class="pcard" role="button" tabindex="0" aria-haspopup="dialog" data-project="campus">
+          <div class="pc-top"><i></i><span class="pc-idx">05</span><span class="pc-sep">/</span><span class="pc-tag">Web app</span></div>
+          <h3 class="pc-title">Campus Flow</h3>
+          <p class="pc-meta">Firebase · Playwright · 2026</p>
+          <p class="pc-desc">마감일과 완료한 날을 다른 축으로 저장해, 달력과 차트가 같은 사실을 보게 만든 과제 관리 웹앱.</p>
+          <div class="pc-foot">
+            <span class="pc-chips"><span>JavaScript</span><span>Firebase</span><span>Playwright 75</span></span>
+            <span class="pc-go">프로젝트 상세 보기 <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="pc-art" aria-hidden="true">
+            <svg viewBox="0 0 340 220" fill="none">
+              <defs><linearGradient id="bo4g" x1="30" y1="190" x2="310" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#e8501f" stop-opacity=".75"/><stop offset=".55" stop-color="#d99a63" stop-opacity=".55"/><stop offset="1" stop-color="#f4f1ea" stop-opacity=".5"/></linearGradient></defs>
+              <g fill="#f4f1ea" fill-opacity=".18">
+                <circle cx="40" cy="40" r="1.4"/><circle cx="85" cy="40" r="1.4"/><circle cx="130" cy="40" r="1.4"/><circle cx="175" cy="40" r="1.4"/><circle cx="220" cy="40" r="1.4"/><circle cx="265" cy="40" r="1.4"/><circle cx="310" cy="40" r="1.4"/>
+                <circle cx="40" cy="85" r="1.4"/><circle cx="85" cy="85" r="1.4"/><circle cx="130" cy="85" r="1.4"/><circle cx="175" cy="85" r="1.4"/><circle cx="220" cy="85" r="1.4"/><circle cx="265" cy="85" r="1.4"/><circle cx="310" cy="85" r="1.4"/>
+                <circle cx="40" cy="130" r="1.4"/><circle cx="85" cy="130" r="1.4"/><circle cx="130" cy="130" r="1.4"/><circle cx="175" cy="130" r="1.4"/><circle cx="220" cy="130" r="1.4"/><circle cx="265" cy="130" r="1.4"/><circle cx="310" cy="130" r="1.4"/>
+                <circle cx="40" cy="175" r="1.4"/><circle cx="85" cy="175" r="1.4"/><circle cx="130" cy="175" r="1.4"/><circle cx="175" cy="175" r="1.4"/><circle cx="220" cy="175" r="1.4"/><circle cx="265" cy="175" r="1.4"/><circle cx="310" cy="175" r="1.4"/>
+              </g>
+              <path d="M40 175 85 130 130 148 175 85 220 100 265 40 310 58" stroke="url(#bo4g)" stroke-width="1.4"/>
+              <g fill="#f4f1ea" fill-opacity=".55"><circle cx="40" cy="175" r="2.6"/><circle cx="85" cy="130" r="2.6"/><circle cx="130" cy="148" r="2.6"/><circle cx="220" cy="100" r="2.6"/><circle cx="310" cy="58" r="2.6"/></g>
+              <circle cx="175" cy="85" r="4.4" fill="#e8501f"/><circle cx="175" cy="85" r="13" stroke="#e8501f" stroke-opacity=".32"/>
+              <g stroke="#f4f1ea" stroke-opacity=".1"><path d="M40 205h270M40 205v-6M85 205v-6M130 205v-6M175 205v-6M220 205v-6M265 205v-6M310 205v-6"/></g>
+              <text x="40" y="24" fill="#f4f1ea" fill-opacity=".3" font-family="monospace" font-size="7" letter-spacing="1.6">DUE / DONE</text>
+            </svg>
+          </div>
+          <span class="pc-num" aria-hidden="true">05</span>
         </article>
       </div>
     </div>
@@ -874,8 +1003,8 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     <div class="wrap">
       <div class="contact-inner">
         <p class="eyebrow reveal"><span class="dot"></span>Contact</p>
-        <h2 id="contactTitle" class="reveal">만들 일이 있다면<br>메일 주세요<span class="period">.</span></h2>
-        <p class="contact-sub reveal">매출·운영 자동화, Android, 웹 백엔드 관련 채용·협업 문의를 메일로 받습니다. GitHub에는 프로젝트마다 README에 실행 방법과 확인한 범위를 적어 두었습니다.</p>
+        <h2 id="contactTitle" class="reveal" lang="en">Let’s Build<br>Something Real<span class="period">.</span></h2>
+        <p class="contact-sub reveal">프로젝트 제안이나 합류 문의는 언제든 편하게 연락 주세요.</p>
         <a class="mail reveal" href="mailto:jimnnieo@gmail.com">
           <span>jimnnieo@gmail.com</span>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M17 5H7.4M17 5v9.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -934,10 +1063,11 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     about:      {i:1, name:'About Me', badge:'PROFILE · MOTTO', alt:'이지민 프로필 — 이름·역할·스택·좌우명'},
     orbit:      {i:2, name:'ORBIT STUDIO', badge:'pytest 31건 · 0 failed', alt:'ORBIT STUDIO 마감·취소 검산 화면'},
     fashionfit: {i:3, name:'FashionFit',   badge:'실기기 검증 · APK 18633',    alt:'FashionFit AI 체형 분석 화면'},
-    couplereels:{i:4, name:'CoupleReels',  badge:'JUnit 44건 · 0 failed',  alt:'CoupleReels 보관함 화면'},
-    campusflow: {i:5, name:'Campus Flow',  badge:'Playwright 75건 · 0 failed',    alt:'Campus Flow 대시보드 화면'}
+    catchtable: {i:4, name:'CATCHTABLE UX', badge:'Figma · 1→2→3→2→1',        alt:'CATCHTABLE UX 설문·플로우·프로토타입 기록'},
+    couplereels:{i:5, name:'CoupleReels',  badge:'JUnit 44건 · 0 failed',  alt:'CoupleReels 보관함 화면'},
+    campusflow: {i:6, name:'Campus Flow',  badge:'Playwright 75건 · 0 failed',    alt:'Campus Flow 대시보드 화면'}
   };
-  var order = ['about','orbit','fashionfit','couplereels','campusflow'];
+  var order = ['about','orbit','fashionfit','catchtable','couplereels','campusflow'];
   var stage = document.getElementById('stage');
   var tilt = document.getElementById('stageTilt');
   var shotEls = Array.prototype.slice.call(document.querySelectorAll('.log'));
@@ -1036,7 +1166,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   }
 
   /* ---------- reveal ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal, .work-row'));
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal, .pcard'));
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -1044,7 +1174,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
       });
     }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
     revealEls.forEach(function(el, i){
-      if (el.classList.contains('work-row')) el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      if (el.classList.contains('pcard')) el.style.transitionDelay = (i % 3) * 70 + 'ms';
       io.observe(el);
     });
   } else {
@@ -1115,6 +1245,22 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
         {label:'소개 사이트', href:'https://fashionai-desktop-20261123.exactparakeet1.chatgpt.site/'},
         {label:'최종 발표 영상', href:'https://www.youtube.com/watch?v=6TrEPlsQ6sA'}
       ]
+    },
+    catchtable: {
+      kind:'UX/UI · 개인 · Figma · 2026.10',
+      name:'CATCHTABLE UX',
+      summary:'수업 설문에서 웨이팅이 막혔을 때 필요한 정보가 사유와 재접수 시점이라는 걸 확인하고, 그 자리에서 같은 조건의 주변 매장을 찾게 만든 Figma 프로토타입입니다. 캐치테이블 앱을 다루는 비공식 서비스 리디자인입니다.',
+      metrics:['설문 32명 · 68.8%','Figma 3화면','1→2→3→2→1 전환 검증'],
+      secs:[
+        {label:'문제 정의', text:'접수 불가 화면에는 사유와 다음 행동이 없었고, 홈 바로가기 20개가 한꺼번에 노출돼 탐색이 번거로웠습니다. 수업 공동 설문 32명 중 22명(68.8%)이 불가 사유나 재접수 가능 시점을 가장 필요한 정보로 골랐습니다.'},
+        {label:'핵심 구현', items:[
+          '불가 사유·재접수 시점을 안내하고, 같은 조건(2명 · 18:30 · 브런치 · 2만원 이하)의 주변 매장으로 이어지는 흐름을 3개 화면으로 설계했습니다.',
+          '가로 스크롤과 탭 드래그가 겹치던 개인화 홈은 390px 프레임 안에 1,170px 메뉴를 두고, 이동을 가로 스크롤에 맡기도록 역할을 분리했습니다.'
+        ]},
+        {label:'검증 결과', text:'Figma 발표 모드에서 1 → 2 → 3 → 2 → 1 화면 전환과 편집 순서 유지를 확인했습니다. 다른 화면을 보고 돌아와도 메뉴 편집 순서가 그대로입니다.'},
+        {label:'다음 단계', text:'실제 사용자 대상 사용성 테스트로 대안 매장 전환율을 측정합니다.'}
+      ],
+      links:[]
     },
     couple: {
       kind:'Android · Kotlin · 단독',
@@ -1190,14 +1336,14 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
       drawerBody.appendChild(sec);
     });
     var links = el('div', 'd-links');
-    p.links.forEach(function(l){
+    (p.links || []).forEach(function(l){
       var a = el('a', l.primary ? 'primary' : null);
       a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
       a.appendChild(document.createTextNode(l.label));
       a.insertAdjacentHTML('beforeend', ' <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       links.appendChild(a);
     });
-    drawerBody.appendChild(links);
+    if (links.children.length) drawerBody.appendChild(links);
   }
 
   function openDrawer(key, opener){
@@ -1223,7 +1369,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     if (lastFocus) lastFocus.focus();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.work-row'), function(row){
+  Array.prototype.forEach.call(document.querySelectorAll('.pcard'), function(row){
     row.addEventListener('click', function(){ openDrawer(row.dataset.project, row); });
     row.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(row.dataset.project, row); }
