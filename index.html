@@ -977,6 +977,8 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   function schedule(){
     if (reduce || autoStopped || hovering || document.hidden) return;
     clearTimeout(autoTimer);
+    /* About Me is the resting screen: never auto-advance away from it */
+    if (current === 'about') return;
     autoTimer = setTimeout(function(){ nextShot(); schedule(); }, 6000);
   }
 
