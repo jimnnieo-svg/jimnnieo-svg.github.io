@@ -182,17 +182,17 @@ body.loaded .accent-bar{width:32px}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:center}
 
 .stage-bottom{display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 2px 14px;border-top:1px solid rgba(244,241,234,.08)}
-.tabs{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;min-width:0;flex:1 1 auto}
 .tab{
-  position:relative;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--muted);
-  padding:7px 11px;border-radius:100px;transition:color .3s,background .3s,box-shadow .3s
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0;
+  font-size:9.5px;font-weight:650;letter-spacing:0;color:var(--muted);
+  padding:7px 4px;border-radius:100px;transition:color .3s,background .3s,box-shadow .3s
 }
-.tab .t-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.tab .t-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tab .t-dot{display:none;width:4px;height:4px;border-radius:50%;background:var(--accent);flex:none;transform:scale(.4);transition:transform .3s}
 .tab:hover{background:rgba(244,241,234,.06);color:var(--ink)}
 .tab.is-active{background:rgba(232,80,31,.14);color:var(--ink);box-shadow:0 0 0 1px rgba(232,80,31,.4) inset}
-.tab.is-active .t-dot{opacity:1;transform:none}
+.tab.is-active .t-dot{display:block;opacity:1;transform:none}
 .stage-counter{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stage-counter b{color:var(--ink)}
 .stage-hint{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;font-size:9.5px;font-weight:650;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -299,14 +299,14 @@ footer .to-top svg{transition:transform .35s var(--ease)}
 footer .to-top:hover svg{transform:translateY(-3px)}
 
 /* ---------- 10. drawer ---------- */
-.drawer{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:1fr min(560px,92vw);visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:1fr min(680px,94vw);visibility:hidden}
 .drawer[hidden]{display:none}
 .drawer.open{visibility:visible}
 .drawer-backdrop{background:rgba(10,9,8,.62);opacity:0;transition:opacity .45s var(--ease);backdrop-filter:blur(3px)}
 .drawer.open .drawer-backdrop{opacity:1}
 .drawer-panel{
   background:#1c1a16;border-left:1px solid var(--line);height:100%;overflow-y:auto;overscroll-behavior:contain;
-  transform:translateX(100%);transition:transform .52s var(--ease-out);padding:0 36px 56px;
+  transform:translateX(100%);transition:transform .52s var(--ease-out);padding:0 48px 64px;max-width:720px;
   box-shadow:-30px 0 60px -40px rgba(0,0,0,.9)
 }
 .drawer.open .drawer-panel{transform:none}
@@ -314,19 +314,19 @@ footer .to-top:hover svg{transform:translateY(-3px)}
 .drawer-head .d-kind{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .d-close{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--ink-2);transition:border-color .3s,color .3s,transform .3s}
 .d-close:hover{border-color:var(--accent);color:var(--accent);transform:rotate(90deg)}
-.drawer-body{padding-top:26px}
-.d-title{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:880;letter-spacing:-.04em;line-height:1.1}
-.d-sum{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
-.d-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.d-metrics span{border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
-.d-sec{margin-top:30px;padding-top:22px;border-top:1px solid var(--line-soft)}
-.d-sec h4{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.d-sec p{margin-top:12px;font-size:13.5px;line-height:1.82;color:var(--ink-2)}
-.d-sec ul{margin-top:12px;display:flex;flex-direction:column;gap:11px}
-.d-sec li{position:relative;padding-left:15px;font-size:13px;line-height:1.8;color:var(--ink-2)}
-.d-sec li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--muted)}
-.d-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.d-links a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:2px;font-size:12px;font-weight:650;color:var(--ink-2);transition:border-color .3s,background .3s,color .3s}
+.drawer-body{padding-top:22px}
+.d-title{font-size:clamp(1.8rem,3vw,2.2rem);font-weight:880;letter-spacing:-.04em;line-height:1.1}
+.d-sum{margin-top:14px;font-size:16px;line-height:1.72;color:#e0d9ca;max-width:54ch}
+.d-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.d-metrics span{border:1px solid var(--line);border-radius:100px;padding:6px 12px;font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
+.d-sec{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.d-sec h4{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.d-sec p{margin-top:10px;font-size:15.5px;line-height:1.72;color:#ded7c8}
+.d-sec ul{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.d-sec li{position:relative;padding-left:16px;font-size:15px;line-height:1.7;color:#ded7c8}
+.d-sec li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:1px;background:var(--muted)}
+.d-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.d-links a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 17px;border:1px solid var(--line);border-radius:2px;font-size:13px;font-weight:650;color:var(--ink-2);transition:border-color .3s,background .3s,color .3s}
 .d-links a:hover{border-color:rgba(232,80,31,.6);background:rgba(232,80,31,.08);color:var(--ink)}
 .d-links a.primary{background:var(--ink);color:#191713;border-color:var(--ink)}
 .d-links a.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -391,7 +391,10 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .school::before{width:34px}
   .contact{padding-top:88px}
   .drawer{grid-template-columns:1fr}
-  .drawer-panel{padding:0 22px 44px}
+  .drawer-panel{padding:0 22px 48px}
+  .d-sum{font-size:15px}
+  .d-sec p{font-size:15px}
+  .d-sec li{font-size:14.5px}
 }
 @media (max-width:520px){
   .wrap{padding:0 20px}
@@ -407,8 +410,9 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .stage-top{font-size:9px;letter-spacing:.1em;gap:6px;padding:0 2px 9px}
   .stage-top .s-badge{font-size:8.5px;padding:2px 7px}
   .stage-bottom{padding:9px 0 10px}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px;overflow:visible}
-  .tab{justify-content:flex-start;font-size:10px;padding:8px 10px;border:1px solid rgba(244,241,234,.12)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
+  .tab{justify-content:center;font-size:10px;padding:8px 8px;border:1px solid rgba(244,241,234,.12)}
+  .tab[data-target="about"]{grid-column:1/-1}
   .tab.is-active{border-color:rgba(232,80,31,.5);box-shadow:none}
   .stage-counter{display:none}
   .stage-hint{font-size:8.5px;letter-spacing:.16em}
@@ -447,6 +451,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
 .ld .tag.dot{color:#6f6a5e;font-size:11px}
 .ld .key{font-size:10.5px;font-weight:450;color:#cdc7b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ld .val{font-size:10px;color:#8f897b;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ld.wide .key{grid-column:2/-1;white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;color:#e8e2d4}
 .ld.warn .key{color:#cdc7b8}
 .ld.warn .val{color:#a9a294}
 .ld.dim .key{color:#9a9384}
@@ -462,12 +467,19 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   .log-body{padding:16px 15px;font-size:11.2px;line-height:1.95}
   .ld{grid-template-columns:42px 118px minmax(0,1fr);gap:0 8px}
   .ld .key{font-size:10.5px}
+  .log[data-shot="about"] .ld{grid-template-columns:42px 150px minmax(0,1fr)}
 }
 @media (max-width:520px){
   .log-area{aspect-ratio:1/1}
   .log-body{padding:13px 11px;font-size:9.4px;line-height:1.8}
   .lc{gap:6px}
   .lc.out{padding-left:12px}
+  .log[data-shot="about"] .ld{grid-template-columns:34px minmax(0,1fr);gap:0 8px}
+  .log[data-shot="about"] .ld .key{grid-column:2;white-space:normal;overflow:visible;text-overflow:clip}
+  .log[data-shot="about"] .ld .val{grid-column:2;white-space:normal;overflow:visible;text-overflow:clip;font-size:9.5px}
+  .log[data-shot="about"] .ld.wide .key{grid-column:2}
+  .log[data-shot="about"] .lc.out{white-space:normal}
+  .log[data-shot="about"] .only-wide{display:none}
   .ld{grid-template-columns:32px 84px minmax(0,1fr);gap:0 6px}
   .ld .tag{font-size:8px;letter-spacing:.04em}
   .ld .tag.num{font-size:9.5px}
@@ -478,6 +490,8 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
 @media (max-width:380px){
   .log-area{aspect-ratio:1/1.18}
   .log-body{font-size:9px;line-height:1.75}
+  .log[data-shot="about"] .log-body{font-size:8.6px;line-height:1.5;padding:10px 9px}
+  .log[data-shot="about"] .gap{height:1px}
 }
 </style>
 </head>
@@ -526,10 +540,10 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
             <div><b>2,294</b><span>백엔드 코드 · FastAPI</span></div>
           </div>
           <div class="cta reveal" style="--d:4">
-            <a class="btn" href="#work">작업 보기
+            <a class="btn" href="#work">View Work
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn ghost" href="#contact">연락하기</a>
+            <a class="btn ghost" href="#contact">Contact</a>
           </div>
         </div>
 
@@ -540,11 +554,31 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
               <div class="stage-card">
                 <div class="stage-top">
                   <span class="s-idx" id="shotIdx">01</span>
-                  <span class="s-name" id="shotName">ORBIT STUDIO</span>
-                  <span class="s-badge" id="shotBadge">pytest 31건 · 0 failed</span>
+                  <span class="s-name" id="shotName">About Me</span>
+                  <span class="s-badge" id="shotBadge">PROFILE · MOTTO</span>
                 </div>
                 <div class="log-area" id="shotArea">
-                  <div class="log is-active" data-shot="orbit">
+                  <div class="log is-active" data-shot="about">
+                    <div class="log-bar"><b>jimin@orbit</b><span>about-me · profile</span><span class="lb-ok">exit 0</span></div>
+                    <div class="log-body">
+                      <div class="lc"><i class="p">$</i><b>whoami</b></div>
+                      <div class="gap"></div>
+                      <div class="ld"><i class="tag">NAME</i><b class="key">이지민</b><span class="val">Jimin Lee</span></div>
+                      <div class="ld"><i class="tag">ROLE</i><b class="key">Backend · Automation</b><span class="val">Android</span></div>
+                      <div class="ld"><i class="tag">EDU</i><b class="key">재능대 컴퓨터소프트웨어학과</b><span class="val">2027.02 졸업 예정</span></div>
+                      <div class="ld"><i class="tag">STACK</i><b class="key">Python · FastAPI</b><span class="val">Kotlin · Jetpack Compose · Playwright · Docker</span></div>
+                      <div class="gap"></div>
+                      <div class="lc only-wide"><i class="p">$</i><b>ls ~/work</b></div>
+                      <div class="lc out only-wide">orbit-studio  fashionfit  couplereels  campus-flow</div>
+                      <div class="gap"></div>
+                      <div class="ld wide"><i class="tag">MOTTO</i><b class="key">가설은 빠르게 만들고, 결과는 끝까지 검증한다.</b></div>
+                      <div class="gap"></div>
+                      <div class="lc"><i class="p">$</i><span class="caret"></span></div>
+                    </div>
+                    <div class="log-foot"><span><b>이지민 · Jimin Lee</b></span><span>2027.02 졸업 예정</span></div>
+                  </div>
+
+                  <div class="log" data-shot="orbit">
                     <div class="log-bar"><b>jimin@orbit</b><span>orbit-studio · main</span><span class="lb-ok">exit 0</span></div>
                     <div class="log-body">
                       <div class="lc"><i class="p">$</i><b>pytest -q</b></div>
@@ -616,12 +650,13 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
                 </div>
                 <div class="stage-bottom">
                   <div class="tabs" role="tablist" aria-label="프로젝트 화면">
-                    <button class="tab is-active" role="tab" aria-selected="true" data-target="orbit" id="tab-orbit" aria-controls="shotArea"><span class="t-dot"></span>ORBIT STUDIO</button>
-                    <button class="tab" role="tab" aria-selected="false" data-target="fashionfit" id="tab-fashionfit" aria-controls="shotArea"><span class="t-dot"></span>FashionFit</button>
-                    <button class="tab" role="tab" aria-selected="false" data-target="couplereels" id="tab-couplereels" aria-controls="shotArea"><span class="t-dot"></span>CoupleReels</button>
-                    <button class="tab" role="tab" aria-selected="false" data-target="campusflow" id="tab-campusflow" aria-controls="shotArea"><span class="t-dot"></span>Campus Flow</button>
+                    <button class="tab is-active" role="tab" aria-selected="true" data-target="about" id="tab-about" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">About Me</span></button>
+                    <button class="tab" role="tab" aria-selected="false" data-target="orbit" id="tab-orbit" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">ORBIT STUDIO</span></button>
+                    <button class="tab" role="tab" aria-selected="false" data-target="fashionfit" id="tab-fashionfit" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">FashionFit</span></button>
+                    <button class="tab" role="tab" aria-selected="false" data-target="couplereels" id="tab-couplereels" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">CoupleReels</span></button>
+                    <button class="tab" role="tab" aria-selected="false" data-target="campusflow" id="tab-campusflow" aria-controls="shotArea"><span class="t-dot"></span><span class="t-label">Campus Flow</span></button>
                   </div>
-                  <span class="stage-counter"><b id="shotCur">01</b> / 04</span>
+                  <span class="stage-counter"><b id="shotCur">01</b> / 05</span>
                 </div>
               </div>
             </div>
@@ -896,12 +931,13 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
 
   /* ---------- showcase ---------- */
   var SHOTS = {
-    orbit:      {i:1, name:'ORBIT STUDIO', badge:'pytest 31건 · 0 failed', alt:'ORBIT STUDIO 마감·취소 검산 화면'},
-    fashionfit: {i:2, name:'FashionFit',   badge:'실기기 검증 · APK 18633',    alt:'FashionFit AI 체형 분석 화면'},
-    couplereels:{i:3, name:'CoupleReels',  badge:'JUnit 44건 · 0 failed',  alt:'CoupleReels 보관함 화면'},
-    campusflow: {i:4, name:'Campus Flow',  badge:'Playwright 75건 · 0 failed',    alt:'Campus Flow 대시보드 화면'}
+    about:      {i:1, name:'About Me', badge:'PROFILE · MOTTO', alt:'이지민 프로필 — 이름·역할·스택·좌우명'},
+    orbit:      {i:2, name:'ORBIT STUDIO', badge:'pytest 31건 · 0 failed', alt:'ORBIT STUDIO 마감·취소 검산 화면'},
+    fashionfit: {i:3, name:'FashionFit',   badge:'실기기 검증 · APK 18633',    alt:'FashionFit AI 체형 분석 화면'},
+    couplereels:{i:4, name:'CoupleReels',  badge:'JUnit 44건 · 0 failed',  alt:'CoupleReels 보관함 화면'},
+    campusflow: {i:5, name:'Campus Flow',  badge:'Playwright 75건 · 0 failed',    alt:'Campus Flow 대시보드 화면'}
   };
-  var order = ['orbit','fashionfit','couplereels','campusflow'];
+  var order = ['about','orbit','fashionfit','couplereels','campusflow'];
   var stage = document.getElementById('stage');
   var tilt = document.getElementById('stageTilt');
   var shotEls = Array.prototype.slice.call(document.querySelectorAll('.log'));
@@ -910,7 +946,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   var elName = document.getElementById('shotName');
   var elBadge = document.getElementById('shotBadge');
   var elCur = document.getElementById('shotCur');
-  var current = 'orbit';
+  var current = 'about';
   var autoStopped = false, autoTimer = null, hovering = false;
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -1043,26 +1079,16 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     orbit: {
       kind:'Backend · Automation · 단독 · 2026.11',
       name:'ORBIT STUDIO',
-      summary:'캐릭터 소품을 혼자 팔면서 품목·수수료·원가를 엑셀로 계산했는데, 상품이 늘수록 과거 이익이 다시 계산되며 숫자가 틀어졌습니다. 등록·재고·정산·포스터를 한 화면에서 끝내는 1인용 로컬 서비스로 범위를 좁혔습니다.',
+      summary:'캐릭터 소품을 혼자 팔면서 등록·재고·정산·포스터를 한 화면에서 끝내려 만든 1인용 로컬 서비스입니다. 상품이 늘수록 과거 이익이 다시 계산되던 문제를 판매 시점 값 고정으로 잡았습니다.',
       metrics:['FastAPI · SQLite · 2,294줄','pytest 31건 · 실패 0','공개 저장소'],
       secs:[
-        {label:'문제 정의', text:'정산이 틀어지는 원인은 계산식이 아니라 기준 시점이었습니다. 단가나 수수료율이 바뀌면 지난 달 이익까지 같이 움직였고, 같은 포스터가 매번 다른 파일로 나왔습니다. 화면을 예쁘게 만드는 일보다, 한 번 확정한 숫자가 다시 흔들리지 않게 하는 일이 먼저라고 봤습니다.'},
-        {label:'기술 선택과 트레이드오프', items:[
-          '혼자 쓰는 도구라 서버·계정 없는 로컬 우선으로 잡았습니다. FastAPI + Pydantic v2 + SQLite, 127.0.0.1에서만 열리고 백업은 파일 하나입니다.',
-          '금액은 float 대신 Decimal, 원 단위 ROUND_HALF_UP. 수수료는 (판매단가×수량−할인)에만 적용하고, 수량 0 이하나 할인이 상품 금액보다 큰 주문은 계산 전에 거부합니다.',
-          '판매 시점의 매입가·수수료·포장비를 레코드에 복사했습니다. 단가가 바뀌어도 과거 이익이 다시 계산되지 않게 하는 쪽을 골랐습니다.',
-          '포스터는 template에 version·locked를 두고, 잠금 중 수정 요청을 409로 막았습니다. 사진 원본은 SHA-256 파일명으로 보존하고 알파 마스크만 교체합니다.',
-          '취소는 삭제 대신 status=cancelled와 재고 복구, stock_movements 기록으로 남겼습니다.'
+        {label:'문제 정의', text:'정산이 틀어진 원인은 계산식이 아니라 기준 시점이었습니다. 단가나 수수료율이 바뀌면 지난달 이익까지 같이 흔들렸습니다.'},
+        {label:'핵심 구현', items:[
+          '금액은 Decimal ROUND_HALF_UP으로 계산하고, 판매 시점의 매입가·수수료를 레코드에 복사해 과거 이익이 다시 계산되지 않게 했습니다.',
+          'FastAPI + SQLite 로컬 서비스로 127.0.0.1에만 열고, 취소는 삭제 대신 status=cancelled와 재고 복구로 남겼습니다.'
         ]},
-        {label:'검증 결과', items:[
-          'pytest 31건 통과(0.88초, 실패 0) — 수익 계상, 재고·취소 복구, 취소 환급액, OKPOS 대조, 배달 4사(배민·쿠팡이츠·요기요·땡겨요) 마감 검산, 채널 정산 차액, 템플릿 잠금, 포스터 매니페스트, CSV·JSON 가져오기.',
-          '저장소를 공개했고 README의 절차대로 로컬에서 다시 띄워 확인했습니다.'
-        ]},
-        {label:'다음 단계', items:[
-          '매장 모드(채널별 매출·레시피 원가) DB 설계를 화면과 연결해, 실 매출 기준 마감 검산까지 확장합니다.',
-          '자동 누끼 결과에 수동 알파 마스크 보정값을 템플릿별로 저장해 아크릴·복잡한 캐릭터 컷을 재사용합니다.',
-          '마감 데이터가 쌓이는 대로 채널 정산 차액을 자동으로 알리는 단계로 이어갑니다.'
-        ]}
+        {label:'검증 결과', text:'pytest 31건 통과(0.88초, 실패 0) — 정산·재고·취소 환급·배달 4사 마감 검산까지 실제 시나리오로 확인했습니다.'},
+        {label:'다음 단계', text:'매장 모드(채널별 매출·레시피 원가)를 화면과 연결해 실매출 마감 검산까지 확장합니다.'}
       ],
       links:[
         {label:'GitHub 저장소', href:'https://github.com/jimnnieo-svg/orbit-studio', primary:true}
@@ -1071,24 +1097,16 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     fashion: {
       kind:'Capstone · 4인 팀 · Android · 227/313 커밋',
       name:'FashionFit',
-      summary:'온라인에서 옷을 사면 사이즈를 감으로 골라야 했습니다. 전신 사진 한 장으로 치수를 뽑고 내 아바타에 옷을 입혀 보는 팀 캡스톤에서 체형 분석·3D 아바타·가상 피팅 파이프라인과 인증을 맡았습니다.',
+      summary:'전신 사진 한 장으로 치수를 뽑아 내 아바타에 옷을 입혀 보는 4인 팀 캡스톤입니다. 체형 분석·3D 아바타·가상 피팅 파이프라인과 인증을 맡았습니다.',
       metrics:['Galaxy S25+ 실기기 확인','APK 18633 발행','main 313 중 227커밋'],
       secs:[
-        {label:'문제 정의', text:'옷마다 다른 실측표와 모델 컷은 사이즈 판단을 대신해 주지 못합니다. 사진 한 장에서 몸의 기준점을 잡고, 그 치수로 만든 아바타에 옷을 입혀 보는 흐름이면 반품 상담을 줄일 수 있다고 봤습니다. 제 몫은 사진 입력에서 피팅 결과까지 끊기지 않게 잇는 일이었습니다.'},
-        {label:'기술 선택과 트레이드오프', items:[
-          '전신 촬영 가이드로 입력을 통일하고, ML Kit 관절점·MediaPipe 인체 마스크로 키 기준 어깨·허리·골반 폭을 추정했습니다. 사진마다 다른 촬영 조건을 보정하는 일이 정확도보다 먼저였습니다.',
-          '아바타는 OpenGL ES로 치수 기반 메시를 생성하고 회전·확대·의류 배치를 처리했습니다.',
-          '가상 피팅은 Android가 사람·의류 입력을 준비하고 FastAPI가 Genlook을 호출하는 비동기 흐름으로 분리했습니다. 기기에서 모델을 돌리지 않아 앱 크기와 발열을 줄이는 쪽을 택했습니다.',
-          '피팅 결과가 유독 흐린 원인은 기기용 이미지 제한이 서버 경로에도 걸려 사진이 512px로 줄어든 것이었습니다. 먼저 재현하고, 서버용 2,048px 경로로 분리해 고쳤습니다.'
+        {label:'문제 정의', text:'옷마다 다른 실측표와 모델 컷은 사이즈 판단을 대신해 주지 못했습니다. 사진에서 몸의 기준점을 잡아 아바타에 입혀 보는 흐름으로 반품 상담을 줄이려 했습니다.'},
+        {label:'핵심 구현', items:[
+          'ML Kit 관절점·MediaPipe 마스크로 키 기준 어깨·허리·골반 폭을 추정하고, OpenGL ES로 치수 기반 아바타 메시를 만들었습니다.',
+          '피팅 결과가 흐린 원인은 기기용 512px 제한이 서버 경로에도 걸린 것이라, 재현 후 서버용 2,048px 경로로 분리했습니다.'
         ]},
-        {label:'검증 결과', items:[
-          'Galaxy S25+ 실기기에서 피팅 생성 → 저장 → 다시 열기까지 확인하고, 제 계정으로 APK 18633을 발행했습니다.',
-          '팀 main 313커밋 중 227커밋(72%)을 남겼고, 기능 통합(PR #19)과 인증 복원(PR #23), 최종 발표를 맡았습니다.'
-        ]},
-        {label:'다음 단계', items:[
-          '피팅 결과에 옷깃·소매 같은 세부 형태를 반영하는 텍스처 파이프라인을 다음 버전에서 붙입니다.',
-          '치수 추정 오차를 실측 데이터로 정량화해 아바타 보정값을 자동으로 조정하는 단계로 이어갑니다.'
-        ]}
+        {label:'검증 결과', text:'Galaxy S25+에서 생성 → 저장 → 다시 열기까지 확인하고 APK 18633을 내 계정으로 발행했습니다. 팀 313커밋 중 227커밋(72%)을 남겼습니다.'},
+        {label:'다음 단계', text:'옷깃·소매 같은 세부 형태를 반영하는 텍스처 파이프라인을 다음 버전에 붙입니다.'}
       ],
       links:[
         {label:'GitHub 저장소', href:'https://github.com/jimnnieo-svg/capston-second', primary:true},
@@ -1099,22 +1117,16 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     couple: {
       kind:'Android · Kotlin · 단독',
       name:'CoupleReels',
-      summary:'좋아할 것 같은 릴스를 보내려고 링크를 복사할 때마다, 내 보관함이 통째로 보일까 봐 망설였습니다. 저장은 그대로 하되 상대에게는 직접 고른 것만 보이도록, 노출 범위를 화면이 아니라 데이터에서 나눴습니다.',
+      summary:'저장은 내 것, 공유는 직접 고른 것만. 노출 범위를 화면이 아니라 데이터 계층에서 분리한 Android 앱입니다.',
       metrics:['JUnit 44건 통과','로컬 두 프로필','Kotlin · Compose'],
       secs:[
-        {label:'문제 정의', text:'공유 기능의 위험은 실수 한 번으로 내가 저장한 전체 목록이 상대에게 넘어가는 것입니다. 화면에서 가리는 방식은 조건이 하나만 어긋나도 새기 때문에, 서버나 화면이 아니라 저장 구조에서 권한을 나누는 쪽으로 문제를 다시 정의했습니다.'},
-        {label:'기술 선택과 트레이드오프', items:[
-          '기기 안 JSON 문서 하나에 ME/PARTNER 프로필을 나누고, 상대 화면에는 DIRECT로 직접 공유한 항목만 넘깁니다. SIMILAR 원본의 URL·캡션·썸네일은 상대 UI까지 전달되지 않게 막았습니다.',
-          '저장을 먼저 commit하고 분류는 classifyLater로 분리했습니다. 도중에 앱이 죽어도 다시 켜면 이어지고, 수동 수정·삭제가 항상 우선합니다.',
-          '저장했는데 내 피드에 안 보이던 버그는 partnerFeed 플래그가 켜진 채 저장된 탓이었고, 페이지 로드만으로 재생 성공이 기록되던 문제는 로드와 재생 이벤트를 분리해 고쳤습니다.'
+        {label:'문제 정의', text:'공유 기능의 위험은 실수 한 번으로 내 보관함 전체가 넘어가는 것입니다. 화면에서 가리는 대신 저장 구조에서 권한을 나눴습니다.'},
+        {label:'핵심 구현', items:[
+          '기기 안 JSON에 ME/PARTNER 프로필을 나누고, 상대에게는 DIRECT로 공유한 항목만 넘깁니다. SIMILAR 원본의 URL·캡션·썸네일은 상대 UI까지 가지 않습니다.',
+          '저장을 먼저 commit하고 분류는 classifyLater로 분리해, 도중에 앱이 죽어도 다시 켜면 이어집니다.'
         ]},
-        {label:'검증 결과', items:[
-          'P0-3 JUnit 8개 결과 파일 44건 실행 통과(실패·오류 0).'
-        ]},
-        {label:'다음 단계', items:[
-          'Firebase 동기화로 두 기기에서 같은 보관함을 쓰는 단계를 붙입니다.',
-          '콘텐츠 공급자를 연결해 SIMILAR 추천을 실제 재생까지 확장합니다.'
-        ]}
+        {label:'검증 결과', text:'P0-3 JUnit 44건 통과 — 실패·오류 0.'},
+        {label:'다음 단계', text:'Firebase 동기화로 두 기기에서 같은 보관함을 쓰는 단계를 붙입니다.'}
       ],
       links:[
         {label:'GitHub 저장소', href:'https://github.com/jimnnieo-svg/couplereels-android', primary:true},
@@ -1124,23 +1136,16 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
     campus: {
       kind:'Web App · Firebase · Playwright',
       name:'Campus Flow',
-      summary:'과제를 목록으로만 관리하니 이번 주에 뭐가 몰렸는지, 내가 뭘 끝냈는지가 보이지 않았습니다. 마감일과 완료한 날을 다른 축으로 저장하고, 달력과 주간 차트를 같은 데이터로 그리는 웹앱을 만들었습니다.',
+      summary:'마감일과 완료한 날을 다른 축으로 저장해, 달력과 차트가 같은 사실을 보게 만든 과제 관리 웹앱입니다.',
       metrics:['Playwright 75건 통과','Firestore 구독 1개','JSON 백업·복원'],
       secs:[
-        {label:'문제 정의', text:'마감일과 완료일을 한 칸에 넣으면 둘 다 틀어집니다. 달력은 마감이 몰린 날을, 차트는 실제로 끝낸 날을 보여줘야 하기 때문입니다. 데이터 모델에서 두 시간을 분리하는 것이 이 앱의 핵심 결정이었습니다.'},
-        {label:'기술 선택과 트레이드오프', items:[
+        {label:'문제 정의', text:'마감일과 완료일을 한 칸에 넣으면 둘 다 틀어집니다. 데이터 모델에서 두 시간을 분리하는 것이 이 앱의 핵심 결정이었습니다.'},
+        {label:'핵심 구현', items:[
           'dueDate와 completedAt을 별도 필드로 두고, 완료 시각이 생성 시각보다 앞서는 입력은 거부합니다.',
-          '달력과 차트가 서로 다른 스냅샷을 보면 숫자가 어긋나므로, Firestore onSnapshot 하나의 결과를 두 화면이 함께 쓰게 했고 구독이 1개인지까지 테스트로 고정했습니다.',
-          '완료 시각이 없는 옛 데이터로 추이를 그리면 없는 실적이 생깁니다. 그럴 땐 차트 대신 완료·미완료 개수를 보여주고, 자정 경계는 UTC 일 단위로 계산합니다. 저장이 캐시면 성공 표시를 띄우지 않습니다.'
+          'Firestore onSnapshot 하나를 달력과 차트가 함께 쓰게 하고, 구독이 1개인지까지 테스트로 고정했습니다.'
         ]},
-        {label:'검증 결과', items:[
-          '모의 Firebase·Chromium 기반 Playwright 75건 통과 — 기본 회귀 43 + 달력 16 + 완료 차트 16. 시계를 2026-10-17로 고정해 날짜 계산이 흔들리지 않게 했습니다.',
-          'JSON 백업·복원과 옛 데이터 화면 전환을 같은 테스트 묶음에서 확인했습니다.'
-        ]},
-        {label:'다음 단계', items:[
-          'firestore.rules를 실제 프로젝트에 배포하고 규칙 위반 시나리오를 E2E에 올립니다.',
-          '재로그인 후 유지와 푸시 알림을 다음 릴리스에 붙입니다.'
-        ]}
+        {label:'검증 결과', text:'Playwright 75건 통과(43 + 16 + 16). 시계를 2026-10-17로 고정해 날짜 계산이 흔들리지 않게 했습니다.'},
+        {label:'다음 단계', text:'firestore.rules를 실제 프로젝트에 배포하고 규칙 위반 시나리오를 E2E에 올립니다.'}
       ],
       links:[
         {label:'GitHub 저장소', href:'https://github.com/jimnnieo-svg/campus-flow', primary:true}
@@ -1237,7 +1242,7 @@ body.loaded .hero-copy .reveal{opacity:1;transform:none}
   });
 
   /* showcase initial state */
-  setShot('orbit', false);
+  setShot('about', false);
 })();
 </script>
 </body>
